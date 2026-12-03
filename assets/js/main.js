@@ -488,7 +488,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "t-v1": "There’s Always Room for One More.",
     "t-v2": "Slow days, shared.",
     "t-v4": "Choose Six",
-    "table-prose2": "<p>The Table Club is an ode to the everyday table. Through prepared meals, intimate gatherings, and objects made to be lived with, it brings a little ceremony to ordinary days. A weeknight becomes an occasion. A meal stretches into conversation. Someone pulls up another chair.</p>",
+    "table-prose2": "<p>The Table Club celebrates the life that gathers around a table. Meals made with care, intimate gatherings, and objects that keep company with the small rituals of each day. It finds its inspiration in markets, in lived-in kitchens, in those long conversations after the meal when no one watches the clock. A way of giving time to the everyday, and letting a meal become something we carry within.</p>",
     "table-k2": "Concept exercise · Travel publication",
     "t-ed": "Editorial invitation",
     "t-ed-v": "The journey also happens along the way.",

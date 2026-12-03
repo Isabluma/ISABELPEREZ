@@ -1,0 +1,41 @@
+# Isabel Pérez — portfolio (isabelperez.net)
+
+## Project
+Static site, no build, no dependencies.
+- index.html — page, Spanish copy, panels (About, Bali, Guatemala, The Table Club)
+- assets/js/main.js — gate/intro, rain sound, scroll gallery, index, viewer, ES/EN
+  - CH: projects · PH: photos (order matters) · CAPS: Spanish captions · EN: English strings (keyed by data-i18n)
+- assets/css/main.css — styles; mobile breakpoint 760px
+- assets/img/ — each photo as -480, -960, -1600 .jpg · assets/video/ — lluvia, js-zapatos, nat-cama
+- LEEME.md is older notes (mentions a removed contact panel); this file is current.
+
+## Run locally
+`python3 -m http.server 8000` in this folder → http://localhost:8000
+
+## Deploy
+GitHub Isabluma/isabelperez → Vercel project "isabelperez" (team isabel-perez).
+- Push to a branch → private Vercel preview; open it for Isabel to review.
+- Merge to `main` → production (isabelperez.net). Then open the live site for her.
+- Isabel approves each change before it goes live.
+
+## Creative direction
+"Mirar hasta sentir." Intimate, poetic, sensory, minimal, editorial; photography and
+writing connected throughout. Generous space, distinctive type (Syne + Archivo),
+subtle interactions. Must still make Isabel's skills clear to clients/employers.
+
+## Approved decisions — do not change without asking
+- Rain video cover with rain audio; gate "Esta página se escucha / This page is meant to be heard."
+- Spanish + English everywhere; switch remembered (localStorage `ip-lang`). All visible text must follow the language.
+- About Me wording is final unless Isabel asks for a revision
+- Preferred project label: "Selected Work" (not yet implemented; site says Obra / Work)
+- Bali: the surfer photo should hold balanced visual weight with the others
+- The Table Club: verify attribution with Isabel before changing roles or credits.
+  Brand lines are translated in ES ("Siempre hay sitio para uno más", "Días lentos, compartidos", "Elige seis");
+  product names stay ("The Olive Hour", "The Table Club"). Description paragraph is Isabel's own text in ES,
+  with a matching poetic EN version (2026-12-03).
+
+## Every edit
+- Focused change; preserve unrelated content
+- Check ES and EN, desktop (~1440px) and mobile (~390px)
+- Say what changed and what wasn't verified
+- Never change hosting/deployment settings without asking
