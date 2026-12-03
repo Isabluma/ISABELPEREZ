@@ -206,6 +206,8 @@ body{transition:background-color 1.4s ease}
   .name{font-size:9.4vw;bottom:calc(max(var(--gut),env(safe-area-inset-bottom)) + 46px)}
   .bc{display:none}
   body:not(.cover-on) .bl{opacity:0;pointer-events:none}
+  /* «Redactora creativa & fotógrafa» pasa a dos líneas si no cabe junto a «Escuchar la lluvia» */
+  .bl{max-width:calc(100vw - 2 * var(--gut) - 165px);text-wrap:balance}
   .panel{grid-template-columns:0 1fr}
 }
 @media (hover:none){.cur{display:none}.card{cursor:pointer}}

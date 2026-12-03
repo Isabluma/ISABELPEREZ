@@ -35,6 +35,9 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   with a matching poetic EN version (2026-12-03).
 - Spanish never says "Branding": use "Concepto e identidad de marca" (incl. SEO metadata).
   English keeps "Branding" (2026-12-03).
+- Spanish job title is "Redactora creativa" (never "Copywriter"), incl. cover line, page title,
+  SEO metadata. English keeps "Copywriter". On phones the cover line wraps if it would hit
+  the sound button (2026-12-03).
 
 ## Every edit
 - Focused change; preserve unrelated content
