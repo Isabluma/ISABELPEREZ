@@ -33,6 +33,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   Brand lines are translated in ES ("Siempre hay sitio para uno más", "Días lentos, compartidos", "Elige seis");
   product names stay ("The Olive Hour", "The Table Club"). Description paragraph is Isabel's own text in ES,
   with a matching poetic EN version (2026-12-03).
+- Spanish never says "Branding": use "Concepto e identidad de marca" (incl. SEO metadata).
+  English keeps "Branding" (2026-12-03).
 
 ## Every edit
 - Focused change; preserve unrelated content

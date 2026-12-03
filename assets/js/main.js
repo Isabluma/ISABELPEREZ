@@ -44,7 +44,7 @@ function prime(el) {
   const CH = {
     bali:  { n:'01', t:'Bali', s:'Iba pasando la vida', m:'Fotografía y ensayo', read:'p-bali', readT:'Leer el ensayo' },
     guate: { n:'02', t:'Guatemala', s:'Orilla de fuego', m:'Fotografía y ensayo', read:'p-guate', readT:'Leer «Poesía geográfica»' },
-    table: { n:'03', t:'The Table Club', s:'Branding y escritura de marca', m:'Copy y fotografía', read:'p-table', readT:'Ver los textos' },
+    table: { n:'03', t:'The Table Club', s:'Concepto, identidad y escritura de marca', m:'Copy y fotografía', read:'p-table', readT:'Ver los textos' },
     js:    { n:'04', t:'Testigo', tEn:'Witness', s:'Jose & Stephanie', m:'Fotografía · Boda civil', video:'js-zapatos' },
     nat:   { n:'05', t:'Natalia', s:'Piel y luz', m:'Fotografía · Retrato íntimo', video:'nat-cama' },
     car:   { n:'06', t:'Carmen', s:'Ciclo de lavado', m:'Fotografía · Editorial' },
@@ -469,6 +469,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "svc-brand": "<li>Visual identity and logo</li><li>Brand system</li><li>Packaging and applications</li><li>Art direction</li><li>Website design</li>",
     "svc-copy": "<li>Brand voice and writing</li><li>Website copy</li><li>Newsletters and email</li><li>Product naming and microcopy</li><li>Editorial writing and essays</li>",
     "svc-photo-h": "Photography",
+    "svc-brand-h": "Branding",
     "svc-photo": "<li>Documentary photography</li><li>Travel and editorial</li><li>Products with a story</li><li>Portraits</li><li>Photo and text projects together</li>",
     "inq": "For business inquiries, please email:",
     "svc-k2": "What I do",
