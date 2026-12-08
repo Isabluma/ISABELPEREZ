@@ -38,6 +38,11 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Spanish job title is "Redactora creativa" (never "Copywriter"), incl. cover line, page title,
   SEO metadata. English keeps "Copywriter". On phones the cover line wraps if it would hit
   the sound button (2026-12-03).
+- Positioning: Isabel doesn't box herself into one photography niche; the site sells a way of
+  seeing, not a subject. First slide after the cover (before Bali) is a text-only intro:
+  "Mirar hasta sentir." + "Fotografía y textos para marcas, editoriales y proyectos que quieren
+  contar lo cotidiano con profundidad." (EN: "Look until you feel." + "Photography and writing for
+  brands, publications and projects that want to tell everyday life in depth.") (2026-12-08).
 
 ## Every edit
 - Focused change; preserve unrelated content

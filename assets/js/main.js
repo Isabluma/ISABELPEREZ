@@ -177,6 +177,10 @@ function interval() {
   m.innerHTML = `<span class="ma-k" aria-hidden="true"></span>`;
   track.appendChild(m); SL.push({ el: m, p: null, t: 'ma' });
 }
+// presentación: la primera pantalla al deslizar, antes de Bali
+const intro = document.createElement('div'); intro.className = 'slide chap endcard intro';
+intro.innerHTML = `<div class="chap-in"><b data-i18n="intro-big">Mirar hasta sentir.</b><span class="sub" data-i18n="intro-sub">Fotografía y textos para marcas, editoriales y proyectos que quieren contar lo cotidiano con profundidad.</span></div>`;
+track.appendChild(intro); SL.push({ el: intro, p: null, t: 'intro' });
 let last = null;
 PH.forEach(ph => {
   if (ph.p !== last) {
@@ -512,6 +516,8 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "ch-car-s": "Wash cycle",
     "ch-hil-m": "Photography · Studio portrait",
     "ch-hil-s": "A study in grey",
+    "intro-big": "Look until you feel.",
+    "intro-sub": "Photography and writing for brands, publications and projects that want to tell everyday life in depth.",
     "end-big": "Look until you feel.",
     "end-thanks": "Thank you for looking slowly.",
     "end-svc": "Services",
