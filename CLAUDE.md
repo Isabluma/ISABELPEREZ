@@ -52,6 +52,7 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   speed: keep all three (2026-12-27).
 - Natalia: the vertical near-duplicate (nat-02-sentada) is out; 4 photos, 49 in total. File kept in assets/img (2026-12-27).
 - Phones: the menu stays visible while scrolling; project name and photo count show bottom left (2026-12-27).
+- Closing screen shows her email only, no invitation line: Isabel's choice (2026-12-27).
 - One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
 
 ## Every edit

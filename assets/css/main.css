@@ -64,6 +64,7 @@ ul{padding:0;list-style:none}
 .entered .cover .tri video{animation:vin 3.4s ease both}
 @keyframes vin{from{opacity:0}}
 .entered .ui,.entered .hint{animation:uin 1.8s ease 3.2s backwards}
+.entered .ui.where{animation:none} /* tiene su propia aparición */
 @keyframes uin{from{opacity:0}}
 
 /* ---------- experiencia: entrada ---------- */
@@ -165,6 +166,8 @@ body{transition:background-color 1.4s ease}
 .endcard .row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:baseline;margin-top:18px}
 .endcard .row>*{margin:0;border-bottom:1px solid currentColor;padding-bottom:3px;line-height:1.4}
 .endcard .row a.hov{background:none}.endcard .row a.hov:hover,.endcard .row a.hov:focus-visible{opacity:.55}
+.end-mail{margin-top:18px;text-transform:none;letter-spacing:0;font-size:clamp(15px,1.35vw,20px);line-height:1.4;border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .3s}
+.end-mail:hover,.end-mail:focus-visible{opacity:.55}
 @media (max-width:760px){.card figure{--om:.35}.cap{flex-direction:column;gap:4px}.cap .w{text-align:left}}
 @media (hover:none){.card figure{cursor:pointer}}
 
@@ -214,7 +217,7 @@ body{transition:background-color 1.4s ease}
   .tl,.tr{font-size:10px}
   .name{font-size:9.4vw;bottom:calc(max(var(--gut),env(safe-area-inset-bottom)) + 46px)}
   .bc{display:none}
-  body:not(.cover-on) .bl{opacity:0;pointer-events:none}
+  body:not(.cover-on) .bl{opacity:0;visibility:hidden;pointer-events:none}
   /* «Redactora creativa & fotógrafa» pasa a dos líneas si no cabe junto a «Escuchar la lluvia» */
   .bl{max-width:calc(100vw - 2 * var(--gut) - 165px);text-wrap:balance}
   .panel{grid-template-columns:0 1fr}

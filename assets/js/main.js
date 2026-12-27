@@ -201,7 +201,7 @@ PH.forEach(ph => {
 });
 interval();
 const end = document.createElement('div'); end.className = 'slide chap endcard';
-end.innerHTML = `<div class="chap-in"><b data-i18n="end-big">Mirar hasta sentir.</b><span class="thanks" data-i18n="end-thanks">Gracias por mirar despacio.</span><div class="row"><button class="hov" data-open="p-about" data-i18n="end-about">Sobre mí</button><a class="hov" href="#top" data-i18n="end-back">Volver a la lluvia ↑</a></div></div>`;
+end.innerHTML = `<div class="chap-in"><b data-i18n="end-big">Mirar hasta sentir.</b><span class="thanks" data-i18n="end-thanks">Gracias por mirar despacio.</span><div class="row"><button class="hov" data-open="p-about" data-i18n="end-about">Sobre mí</button><a class="hov" href="#top" data-i18n="end-back">Volver a la lluvia ↑</a></div><a class="end-mail" href="mailto:projects@isabelperez.net">projects@isabelperez.net</a></div>`;
 track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
   $('#tot').textContent = String(PH.length).padStart(2, '0');
 
