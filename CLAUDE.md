@@ -63,6 +63,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Cover line stays "Redactora creativa & fotógrafa" / "Copywriter & photographer": Isabel chose it over
   "Fotografía y escritura" (2026-12-27).
 - Testigo, Natalia, Carmen stay without words: text belongs to deeper documentary/poetic projects (2026-12-27).
+- Order: Bali, Guatemala, The Table Club, Hilda, Testigo, Natalia, Carmen. Hilda stays, but never as the ending
+  (Isabel, 2026-12-27). A portraits page can come later, once there are two or three studio series.
 - One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
 
 ## Every edit
