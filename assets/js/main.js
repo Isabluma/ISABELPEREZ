@@ -54,9 +54,7 @@ function prime(el) {
     ['bali','bali-01-cesta',986,1500,'Una mujer camina por una calle de Bali con una cesta sobre la cabeza',78,10,0],
     ['bali','bali-04-calle',1125,1500,'Una persona con recipientes sobre la cabeza junto a una estatua y motos',46,40,3],
     ['bali','bali-02-moto',844,1500,'Una niña en una moto mira hacia la cámara',56,32,4],
-    ['bali','bali-06-templo',1125,1500,'Tejados de un templo frente al mar azul',52,22,4],
     ['bali','bali-07-surfista',1124,1500,'Un surfista sale del agua entre grandes rocas',70,16,8],
-    ['bali','bali-03-rocas',1125,1500,'Luz dorada y mar entre dos paredes de roca',64,6,7],
     ['bali','bali-08-roca',1125,1500,'Una roca con una bandera bajo el cielo del anochecer',40,46,3],
     ['bali','bali-05-movimiento',1125,1500,'Una calle de Bali difuminada por el movimiento al anochecer',82,8,6],
     ['guate','guate-07-volcan',1565,1037,'Un volcán sobre el lago de Atitlán, entre ramas',60,16,5],
@@ -105,9 +103,7 @@ function prime(el) {
     'Lo sagrado está abajo. A ras de calle.',
     'Entre dioses tallados y cables enredados.',
     'Ojos de no saber que ya son memoria para alguien.',
-    'Entre templo y viento.',
     'Una forma más desnuda de estar viva.',
-    'Captura una grieta. Un temblor.',
     'Quedarse mirando.',
     'Incluso el caos tiene pulso.',
     'De pronto una montaña te recuerda tu pequeñez.',
@@ -162,8 +158,8 @@ function prime(el) {
 /* las diapositivas: escena de cada proyecto, una foto por pantalla, y un intervalo (MA) entre proyectos */
 const SL = [];
 const OFF = [[-5,-2],[4,2],[-2,3],[6,-1],[-6,1],[3,-3],[0,2],[-4,-1]];
-// foto de cada escena (posición en la lista PH): Bali = la luz entre las piedras, Guatemala = el volcán, The Table Club = la comida en el auto
-const HERO = { bali: 5, guate: 8, table: 19, hil: 22, js: 28, nat: 37, car: 47 };
+// foto de cada escena (posición en la lista PH, o nombre del archivo si solo sale en la portada): Bali = la luz entre las piedras, Guatemala = el volcán, The Table Club = la comida en el auto
+const HERO = { bali: 'bali-03-rocas', guate: 6, table: 17, hil: 20, js: 26, nat: 35, car: 45 };
 // encuadre de la portada cuando hay que recortarla (para no cortar la cara)
 const HPOS = { hil: '50% 22%' };
 // fotos que se muestran completas, sin el zoom del paralaje (el motivo toca el borde)
@@ -182,7 +178,7 @@ PH.forEach(ph => {
   if (ph.p !== last) {
     if (last) interval();
     last = ph.p; const c = CH[ph.p];
-    const hero = PH[HERO[ph.p]] || ph;
+    const hero = typeof HERO[ph.p] === 'string' ? { src: HERO[ph.p] } : PH[HERO[ph.p]] || ph;
     const ch = document.createElement('div'); ch.className = 'slide chap scene';
     const media = c.video
       ? `<video data-vsrc="assets/video/${c.video}.mp4" poster="assets/video/${c.video}-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`
@@ -706,24 +702,22 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "cap-0": "The sacred is low. Street-level.",
     "cap-1": "Between carved gods and tangled wires.",
     "cap-2": "Eyes that do not know they are already someone’s memory.",
-    "cap-3": "Between temple and wind.",
-    "cap-4": "To be alive in a barer way.",
-    "cap-5": "It captures a crack. A tremor.",
-    "cap-6": "To stay, and look.",
-    "cap-7": "Even chaos has a pulse.",
-    "cap-8": "Suddenly a mountain reminds you how small you are.",
-    "cap-9": "To let the world move through you.",
-    "cap-10": "Something far larger than itself.",
-    "cap-11": "Joy, hope, weariness, love.",
-    "cap-12": "I love getting lost in places I’ve never called home.",
-    "cap-13": "An ancient language makes the past audible.",
-    "cap-14": "A stranger’s face hands you back something you thought was yours.",
-    "cap-15": "Coming close enough to other lives.",
-    "cap-16": "None of them is truly foreign.",
-    "cap-17": "The farther I go, the more the world feels like home.",
-    "cap-18": "Inside, a little ceremony for an ordinary day.",
-    "cap-19": "Slow days, shared.",
-    "cap-21": "Market Finds. Made to Share.",
+    "cap-3": "To be alive in a barer way.",
+    "cap-4": "To stay, and look.",
+    "cap-5": "Even chaos has a pulse.",
+    "cap-6": "Suddenly a mountain reminds you how small you are.",
+    "cap-7": "To let the world move through you.",
+    "cap-8": "Something far larger than itself.",
+    "cap-9": "Joy, hope, weariness, love.",
+    "cap-10": "I love getting lost in places I’ve never called home.",
+    "cap-11": "An ancient language makes the past audible.",
+    "cap-12": "A stranger’s face hands you back something you thought was yours.",
+    "cap-13": "Coming close enough to other lives.",
+    "cap-14": "None of them is truly foreign.",
+    "cap-15": "The farther I go, the more the world feels like home.",
+    "cap-16": "Inside, a little ceremony for an ordinary day.",
+    "cap-17": "Slow days, shared.",
+    "cap-19": "Market Finds. Made to Share.",
   };
   Object.keys(CH).forEach(k => { if (CH[k].tEn) { EN[`ch-${k}-t`] = TTL(CH[k].tEn); EN[`ch-${k}-tt`] = CH[k].tEn; } });
   /* descripciones de las fotos en inglés (lectores de pantalla) */
@@ -731,9 +725,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "bali-01-cesta": "A woman walks down a Bali street with a basket on her head",
     "bali-04-calle": "A person carrying tubs on their head beside a statue and motorbikes",
     "bali-02-moto": "A little girl on a motorbike looks at the camera",
-    "bali-06-templo": "Temple roofs against a blue sea",
     "bali-07-surfista": "A surfer walks out of the water between large rocks",
-    "bali-03-rocas": "Golden light and sea between two rock walls",
     "bali-08-roca": "A rock with a flag under a dusk sky",
     "bali-05-movimiento": "A Bali street blurred by movement at nightfall",
     "guate-07-volcan": "A volcano over Lake Atitlán, framed by branches",
