@@ -170,7 +170,7 @@ let last = null;
 function web() {
   const url = 'https://www.thetableclub.io/', im = (n, sz) => `<img data-src="${IMG(n, 960)}" data-srcset="${SRCSET(n)}" data-sizes="${sz}" alt="" decoding="async">`;
   const el = document.createElement('div'); el.className = 'slide web';
-  el.innerHTML = `<div class="web-in"><a class="web-f" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="web-d">${im('table-web-escritorio', '(max-width: 760px) 86vw, 62vw')}</span><span class="web-m">${im('table-web-movil', '(max-width: 760px) 26vw, 14vw')}</span></a><div class="web-c"><p data-i18n="web-t">La web, diseñada y construida desde cero por mí.</p><a class="hov" href="${url}" target="_blank" rel="noopener" data-i18n="web-a">Visitar thetableclub.io ↗</a></div></div>`;
+  el.innerHTML = `<div class="web-in"><a class="web-f" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="web-d">${im('table-web-escritorio', '(max-width: 760px) 86vw, 62vw')}</span><span class="web-m">${im('table-web-movil', '(max-width: 760px) 26vw, 14vw')}</span></a><div class="web-c"><a class="hov" href="${url}" target="_blank" rel="noopener" data-i18n="web-a">Visitar thetableclub.io ↗</a></div></div>`;
   track.appendChild(el); SL.push({ el, p: 'table', t: 'web' });
 }
 // los ensayos (Bali y Guatemala): la última foto crece hasta llenar la pantalla y el ensayo entero aparece encima, en una sola página
@@ -734,7 +734,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "guate-prose": "<p>Once again I understood that to travel is not to move through the world.<br>It is to let the world move through you.</p><p>Because suddenly a mountain reminds you how small you are.<br>An ancient language makes the past audible.<br>And a stranger’s face hands you back something you thought was only yours…<br>sorrow, joy, hope, weariness, love.</p><p class=\"s\">We go looking for landscapes<br>and come home with kin.</p><p>I love getting lost in places I’ve never called home. Each time I step outside my life, I return to it deeper. As if the soul needed other geographies to remember it belongs to something far larger than itself.<br>Maybe that is what travel is… coming close enough to other lives to find that none of them is truly foreign.</p><p class=\"s\">The farther I go,<br>the more the world feels like home.</p>",
     "table-k": "03 · Branding",
     "table-prose": "<p>A weekly meal brand. The writing starts from a simple gesture: making room for one more at the table.</p>",
-    "web-t": "The website, designed and built from scratch by me.",
     "web-a": "Visit thetableclub.io ↗",
     "t-r6": "Images",
     "t-v6": "Photography and digital compositing",

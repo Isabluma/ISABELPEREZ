@@ -81,7 +81,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   over an all-Courier page (2026-12-27). Archivo is gone.
 - No captions under the photos in Bali and Guatemala (they repeated the essay). The Table Club keeps its brand lines (2026-12-27).
 - Step 30 (branch `paso-30-web`, waiting for approval): no case-study text (Isabel finds the current info enough). Instead the project closes with a
-  screen of thetableclub.io (`web()` in main.js), which she designed and built from scratch; it does not count as a photo (2026-12-27).
+  screen of thetableclub.io (`web()` in main.js), which she designed and built from scratch; it does not count as a photo. Desktop = homepage (car, her
+  favorite), phone = Market. Link only, no sentence: she rejected every line proposed (2026-12-27).
 - One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
 - The 39-step checklist is the guide: name the step number each time, and tick it off when it closes (2026-12-27).
 - No dashes (—, –, -) as punctuation in her essays or visible texts: they read as AI to her. Use her own punctuation: period, comma,
