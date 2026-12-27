@@ -8,6 +8,8 @@ document.documentElement.classList.add('js');
 
 /* imágenes optimizadas: cada foto existe en 480, 960 y 1600 px; el navegador elige la que necesita */
 const IMG = (n, w) => `assets/img/${n}-${w}.jpg`;
+// vista previa diminuta (previas.js): se pinta al instante, así nunca hay un hueco mientras llega la foto
+const PREV = (n, dark) => { const b = (window.PREVIAS || {})[n]; return b ? `background:${dark ? 'linear-gradient(rgba(0,0,0,.4),rgba(0,0,0,.4)),' : ''}url(data:image/webp;base64,${b}) center/cover` : ''; };
 const SRCSET = n => [480, 960, 1600].map(w => `${IMG(n, w)} ${w}w`).join(', ');
 // carga diferida: una foto solo se descarga cuando está a punto de aparecer
 // iPhone pausa los vídeos que se inician ocultos: se reproducen al hacerse visibles y se pausan al ocultarse
@@ -18,12 +20,18 @@ function syncVideo(el, on) {
   if (on && !RMQ.matches) { if (v.paused && !v._try) { v._try = 1; v.muted = true; v.play().catch(() => {}).finally(() => { v._try = 0; }); } }
   else if (!v.paused) v.pause();
 }
-function prime(el) {
-  if (!el) return;
+function primeImgs(el, near) {
   el.querySelectorAll('img[data-srcset]').forEach(im => {
+    if (near) im.fetchPriority = 'high';
+    im.classList.add('llega'); const ok = () => { (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => im.classList.remove('llega')); };
+    im.addEventListener('load', ok, { once: true }); im.addEventListener('error', () => im.classList.remove('llega'), { once: true });
     im.sizes = im.dataset.sizes; im.srcset = im.dataset.srcset; im.src = im.dataset.src;
     im.removeAttribute('data-srcset');
   });
+}
+function prime(el, near) {
+  if (!el) return;
+  primeImgs(el, near);
   el.querySelectorAll('video[data-vsrc]').forEach(v => {
     v.muted = true; v.defaultMuted = true; v.playsInline = true;
     v.src = v.dataset.vsrc; v.removeAttribute('data-vsrc'); v.load();
@@ -169,14 +177,14 @@ let last = null;
 function web() {
   const url = 'https://www.thetableclub.io/', im = (n, sz) => `<img data-src="${IMG(n, 960)}" data-srcset="${SRCSET(n)}" data-sizes="${sz}" alt="" decoding="async">`;
   const el = document.createElement('div'); el.className = 'slide web';
-  el.innerHTML = `<div class="web-in"><a class="web-f" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="web-d">${im('table-web-escritorio', '(max-width: 760px) 86vw, 62vw')}</span><span class="web-m">${im('table-web-movil', '(max-width: 760px) 26vw, 14vw')}</span></a><div class="web-c"><a class="hov" href="${url}" target="_blank" rel="noopener" data-i18n="web-a">Visitar thetableclub.io ↗</a></div></div>`;
+  el.innerHTML = `<div class="web-in"><a class="web-f" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="web-d" style="${PREV('table-web-escritorio')}">${im('table-web-escritorio', '(max-width: 760px) 86vw, 62vw')}</span><span class="web-m" style="${PREV('table-web-movil')}">${im('table-web-movil', '(max-width: 760px) 26vw, 14vw')}</span></a><div class="web-c"><a class="hov" href="${url}" target="_blank" rel="noopener" data-i18n="web-a">Visitar thetableclub.io ↗</a></div></div>`;
   track.appendChild(el); SL.push({ el, p: 'table', t: 'web' });
 }
 // los ensayos (Bali y Guatemala): la última foto crece hasta llenar la pantalla y el ensayo entero aparece encima, en una sola página
 const ESSAY = { bali: ['#p-bali', '#t-rb'], guate: ['#p-guate', '#t-rg'] }, ESS = [];
 function essay(ph) {
   const el = document.createElement('div'); el.className = 'slide essay';
-  el.innerHTML = `<div class="es-bg"><img data-src="${IMG(ph.src, 1600)}" data-srcset="${SRCSET(ph.src)}" data-sizes="100vw" alt="" decoding="async"></div><div class="es-t"><div class="es-p"></div></div>`;
+  el.innerHTML = `<div class="es-bg" style="${PREV(ph.src)}"><img data-src="${IMG(ph.src, 1600)}" data-srcset="${SRCSET(ph.src)}" data-sizes="100vw" alt="" decoding="async"></div><div class="es-t"><div class="es-p"></div></div>`;
   ph.el.classList.add('grows');
   const E = { el, key: ph.p, i: SL.length, from: ph, bg: $('.es-bg', el), im: $('.es-bg img', el), txt: $('.es-p', el), x: 0, flow: 0 }; ESS.push(E);
   track.appendChild(el); SL.push({ el, p: ph.p, t: 'essay', es: E });
@@ -223,12 +231,12 @@ PH.forEach(ph => {
     const media = c.video
       ? `<video data-vsrc="assets/video/${c.video}.mp4" poster="assets/video/${c.video}-poster.jpg" muted loop playsinline preload="none" aria-hidden="true"></video>`
       : `<img data-src="${IMG(hero.src, 1600)}" data-srcset="${SRCSET(hero.src)}" data-sizes="100vw" alt="" decoding="async"${HPOS[ph.p] ? ` style="object-position:${HPOS[ph.p]}"` : ''}>`;
-    ch.innerHTML = `<div class="hero">${media}</div><div class="chap-in"><span class="meta v">${c.n}</span><b class="ttl" aria-label="${c.t}"${c.tEn ? ` data-i18n="ch-${ph.p}-t" data-al-en="${c.tEn}"` : ''}>${TTL(c.t)}</b><span data-i18n="ch-${ph.p}-s">${c.s}</span>${c.read ? `<button class="hov" data-open="${c.read}" data-i18n="ch-${ph.p}-r">${c.readT}</button>` : `<span class="meta" data-i18n="ch-${ph.p}-m">${c.m}</span>`}</div>`;
+    ch.innerHTML = `<div class="hero"${c.video ? '' : ` style="${PREV(hero.src, 1)}${HPOS[ph.p] ? `;background-position:${HPOS[ph.p]}` : ''}"`}>${media}</div><div class="chap-in"><span class="meta v">${c.n}</span><b class="ttl" aria-label="${c.t}"${c.tEn ? ` data-i18n="ch-${ph.p}-t" data-al-en="${c.tEn}"` : ''}>${TTL(c.t)}</b><span data-i18n="ch-${ph.p}-s">${c.s}</span>${c.read ? `<button class="hov" data-open="${c.read}" data-i18n="ch-${ph.p}-r">${c.readT}</button>` : `<span class="meta" data-i18n="ch-${ph.p}-m">${c.m}</span>`}</div>`;
     track.appendChild(ch); SL.push({ el: ch, p: ph.p, t: 'chap' });
   }
   const el = document.createElement('div'); el.className = 'slide card ' + ['rv-b', 'rv-l', 'rv-c'][ph.i % 3];
   const o = OFF[ph.i % OFF.length];
-  el.innerHTML = `<figure${NZ.has(ph.src) ? ' class="nz"' : ''} style="--ox:${o[0]}vw;--oy:${o[1]}vh"><div class="ph"><img data-src="${IMG(ph.src, 960)}" data-srcset="${SRCSET(ph.src)}" data-sizes="(max-width: 760px) 86vw, 50vw" alt="${ph.alt}" width="${ph.w}" height="${ph.h}" decoding="async"></div><figcaption class="cap"><span class="n">${String(ph.i + 1).padStart(2,'0')}</span><span class="w" data-i18n="cap-${ph.i}">${CAPS[ph.i] || ''}</span></figcaption></figure>`;
+  el.innerHTML = `<figure${NZ.has(ph.src) ? ' class="nz"' : ''} style="--ox:${o[0]}vw;--oy:${o[1]}vh"><div class="ph" style="${PREV(ph.src)}"><img data-src="${IMG(ph.src, 960)}" data-srcset="${SRCSET(ph.src)}" data-sizes="(max-width: 760px) 86vw, 50vw" alt="${ph.alt}" width="${ph.w}" height="${ph.h}" decoding="async"></div><figcaption class="cap"><span class="n">${String(ph.i + 1).padStart(2,'0')}</span><span class="w" data-i18n="cap-${ph.i}">${CAPS[ph.i] || ''}</span></figcaption></figure>`;
   const fig = $('figure', el);
   fig.addEventListener('click', () => openViewer(ph.i));
   ph.el = el; ph.s = SL.length; track.appendChild(el); SL.push({ el, p: ph.p, t: 'card', ph });
@@ -291,7 +299,7 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
       s.el.style.setProperty('--u', (RM ? (u > .5 ? 1 : 0) : u).toFixed(4));
       s.el.style.visibility = (e <= 0 || u >= 1) ? 'hidden' : 'visible';
       s.el.classList.toggle('now', i === now);
-      if (i >= now - 1 && i <= now + 3) prime(s.el);
+      if (i >= now - 1 && i <= now + 3) prime(s.el, Math.abs(i - now) < 2);
       if (s.t !== 'card') syncVideo(s.el, e > 0 && u < 1);
       s.wasNow = i === now ? i : -1;
       s.el.setAttribute('aria-hidden', String(i !== now));
@@ -333,13 +341,26 @@ if (sNow && sNow.t === 'card') {
       E.box = [b.left * (1 - g), (b.top - o.top) * (1 - g), b.right + (VW - b.right) * g, b.bottom - o.top + (VH - b.bottom + o.top) * g];
     } else E.box = [0, 0, VW, VH];
     const B = E.box, q = Math.min(1, Math.max(0, (kk - posOf(E.i)) / E.x));
-    E.bg.style.cssText = `left:${B[0].toFixed(1)}px;top:${B[1].toFixed(1)}px;width:${(B[2] - B[0]).toFixed(1)}px;height:${(B[3] - B[1]).toFixed(1)}px`;
+    const bs = E.bg.style; bs.left = B[0].toFixed(1) + 'px'; bs.top = B[1].toFixed(1) + 'px'; bs.width = (B[2] - B[0]).toFixed(1) + 'px'; bs.height = (B[3] - B[1]).toFixed(1) + 'px';
     E.im.style.transform = `scale(${(1.04 + (RM ? 0 : q * .12)).toFixed(4)})`;
     E.dark = g * (E.key === 'guate' ? .48 : .66); E.el.style.setProperty('--dk', E.dark.toFixed(3));
     E.el.classList.toggle('reading', t > .9 || RM);
     E.txt.style.transform = E.flow ? `translateY(${(-Math.min(E.flow, q * E.x * STEP)).toFixed(1)}px)` : '';
   }
   let curSlide = 0, lastN = 0, lastP = null;
+  /* todas las fotos se descargan por adelantado, de cerca a lejos de donde estás y pocas a la vez */
+  let cola = 0;
+  const pend = new Set(SL.map((s, i) => i).filter(i => SL[i].el.querySelector('img[data-srcset]')));
+  function adelantar() {
+    while (cola < 4 && pend.size) {
+      let best = -1, bd = 1e9;
+      pend.forEach(i => { const d = i >= curSlide ? i - curSlide : (curSlide - i) * 2; if (d < bd) { bd = d; best = i; } });
+      pend.delete(best); const el = SL[best].el, ims = [...el.querySelectorAll('img')]; primeImgs(el);
+      cola++; let n = ims.length; const fin = () => { if (--n === 0) { cola--; adelantar(); } };
+      ims.forEach(im => { if (im.complete && im.naturalWidth) fin(); else { im.addEventListener('load', fin, { once: true }); im.addEventListener('error', fin, { once: true }); } });
+    }
+  }
+  if (!(navigator.connection && navigator.connection.saveData)) { if (document.readyState === 'complete') adelantar(); else addEventListener('load', adelantar); }
   addEventListener('scroll', req, { passive: true });
   addEventListener('touchend', () => { SL.forEach(s => { if (s.t !== 'card' && s.el.style.visibility === 'visible') syncVideo(s.el, true); }); }, { passive: true });
   addEventListener('resize', () => {

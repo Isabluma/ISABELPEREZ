@@ -91,6 +91,9 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   commissions page and no example links next to the services: she declined both (2026-12-27).
 - Step 35: "Miami. Worldwide." in BOTH languages (her choice, an exception to the Spanish-only rule) above the email in About. She travels for work. City only, no "working on now"
   line (2026-12-27).
+- Loading: every photo downloads ahead, nearest first, 4 at a time (`adelantar` in main.js), over an instant blurred preview
+  (`assets/js/previas.js`; run `python3 tools/previas.py` after adding or changing photos). Photos stay as the original JPGs: WebP lost
+  shadow detail. Isabel wants no empty photo at any scroll speed (2026-12-27).
 - One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
 - Isabel closed this round on 2026-12-27: 33 of 39 steps done. Left open, only if she asks: 20 (full-size nat-04-sombra file), 28 (five
   strangers), 36 (manifesto, private), 37 (editors and brands), 38 ("Tarde por una sombra"), 39 ("Lavanderías").

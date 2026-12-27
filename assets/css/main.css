@@ -313,3 +313,6 @@ ul{padding:0;list-style:none}
   .idx .i-c{grid-column:3/4}
 }
 @media (max-width:760px){body{font-size:11px}}
+/* la foto aparece suave sobre su vista previa */
+.track img{transition:opacity .35s}
+.track img.llega{opacity:0}
