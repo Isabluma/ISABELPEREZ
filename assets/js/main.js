@@ -166,6 +166,13 @@ const intro = document.createElement('div'); intro.className = 'slide chap endca
 intro.innerHTML = `<div class="chap-in"><b lang="es">Mirar hasta sentir.</b><span class="motto-tr" data-i18n="motto-tr"></span><span class="sub" data-i18n="intro-sub">Fotografía y textos para marcas, editoriales y proyectos que quieren contar lo cotidiano con profundidad.</span></div>`;
 track.appendChild(intro); SL.push({ el: intro, p: null, t: 'intro' });
 let last = null;
+// la web de The Table Club, diseñada y construida por Isabel: cierra el proyecto (no cuenta como foto)
+function web() {
+  const url = 'https://www.thetableclub.io/', im = (n, sz) => `<img data-src="${IMG(n, 960)}" data-srcset="${SRCSET(n)}" data-sizes="${sz}" alt="" decoding="async">`;
+  const el = document.createElement('div'); el.className = 'slide web';
+  el.innerHTML = `<div class="web-in"><a class="web-f" href="${url}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><span class="web-d">${im('table-web-escritorio', '(max-width: 760px) 86vw, 62vw')}</span><span class="web-m">${im('table-web-movil', '(max-width: 760px) 26vw, 14vw')}</span></a><div class="web-c"><p data-i18n="web-t">La web, diseñada y construida desde cero por mí.</p><a class="hov" href="${url}" target="_blank" rel="noopener" data-i18n="web-a">Visitar thetableclub.io ↗</a></div></div>`;
+  track.appendChild(el); SL.push({ el, p: 'table', t: 'web' });
+}
 // los ensayos (Bali y Guatemala): la última foto crece hasta llenar la pantalla y el ensayo entero aparece encima, en una sola página
 const ESSAY = { bali: ['#p-bali', '#t-rb'], guate: ['#p-guate', '#t-rg'] }, ESS = [];
 function essay(ph) {
@@ -208,6 +215,7 @@ function slideAt(q) {
 const posOf = i => ESS.reduce((q, E) => q + (i > E.i ? E.x : 0), i);
 PH.forEach(ph => {
   if (ph.p !== last) {
+    if (last === 'table') web();
     if (ESSAY[last]) essay(PH[ph.i - 1]);
     if (last) interval();
     last = ph.p; const c = CH[ph.p];
@@ -726,11 +734,13 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "guate-prose": "<p>Once again I understood that to travel is not to move through the world.<br>It is to let the world move through you.</p><p>Because suddenly a mountain reminds you how small you are.<br>An ancient language makes the past audible.<br>And a stranger’s face hands you back something you thought was only yours…<br>sorrow, joy, hope, weariness, love.</p><p class=\"s\">We go looking for landscapes<br>and come home with kin.</p><p>I love getting lost in places I’ve never called home. Each time I step outside my life, I return to it deeper. As if the soul needed other geographies to remember it belongs to something far larger than itself.<br>Maybe that is what travel is… coming close enough to other lives to find that none of them is truly foreign.</p><p class=\"s\">The farther I go,<br>the more the world feels like home.</p>",
     "table-k": "03 · Branding",
     "table-prose": "<p>A weekly meal brand. The writing starts from a simple gesture: making room for one more at the table.</p>",
+    "web-t": "The website, designed and built from scratch by me.",
+    "web-a": "Visit thetableclub.io ↗",
     "t-r6": "Images",
     "t-v6": "Photography and digital compositing",
     "t-r1": "Tagline",
     "t-r0": "My work",
-    "t-v0": "Strategy, creative direction, visual identity, writing, digital presence and business development",
+    "t-v0": "Strategy, creative direction, visual identity, writing, website design and build, and business development",
     "t-r2": "Homepage",
     "t-r3": "Product",
     "t-r4": "Checkout",
