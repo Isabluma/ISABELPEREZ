@@ -199,7 +199,6 @@ PH.forEach(ph => {
   el.innerHTML = `<figure${NZ.has(ph.src) ? ' class="nz"' : ''} style="--ox:${o[0]}vw;--oy:${o[1]}vh"><div class="ph"><img data-src="${IMG(ph.src, 960)}" data-srcset="${SRCSET(ph.src)}" data-sizes="(max-width: 760px) 86vw, 50vw" alt="${ph.alt}" width="${ph.w}" height="${ph.h}" decoding="async"></div><figcaption class="cap"><span class="n">${String(ph.i + 1).padStart(2,'0')}</span><span class="w" data-i18n="cap-${ph.i}">${CAPS[ph.i] || ''}</span></figcaption></figure>`;
   const fig = $('figure', el);
   fig.addEventListener('click', () => openViewer(ph.i));
-  if (FINE) { const box = $('.ph', fig); box.addEventListener('pointerenter', e => gotaOn(box, e)); box.addEventListener('pointerleave', () => gotaOff(box)); }
   ph.el = el; ph.s = SL.length; track.appendChild(el); SL.push({ el, p: ph.p, t: 'card', ph });
 });
 interval();
@@ -226,8 +225,10 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
   }
 
   /* scroll: portada + revelado de cada foto */
+  // con ratón, la página y la gota se dibujan en el mismo fotograma (primero la página)
+  const req = () => { if (FINE) need = true; else if (!raf) raf = requestAnimationFrame(tick); };
   const easeOut = t => 1 - Math.pow(1 - t, 3);
-  let raf = 0, kk = 0, lastSY = scrollY;
+  let raf = 0, need = false, kk = 0, lastSY = scrollY;
   function tick() {
     raf = 0;
     const H = VH;
@@ -248,12 +249,16 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
       const t = i === 0 ? 1 : Math.min(1, Math.max(0, k - (i - 1)));
       const u = Math.min(1, Math.max(0, k - i));
       const e = RM ? (t > .5 ? 1 : 0) : easeOut(t);
+      const r1 = 1 - e, u1 = RM ? (u > .5 ? 1 : 0) : u, still = s.r === r1 && s.u === u1;
+      s.r = r1; s.u = u1;
+      if (still && (r1 === 1 || u1 === 1) && i !== now && i !== s.wasNow) return; // fuera de pantalla y sin cambios
       s.el.style.setProperty('--r', (1 - e).toFixed(4));
       s.el.style.setProperty('--u', (RM ? (u > .5 ? 1 : 0) : u).toFixed(4));
       s.el.style.visibility = (e <= 0 || u >= 1) ? 'hidden' : 'visible';
       s.el.classList.toggle('now', i === now);
-      if (i >= now - 1 && i <= now + 2) prime(s.el);
+      if (i >= now - 1 && i <= now + 3) prime(s.el);
       if (s.t !== 'card') syncVideo(s.el, e > 0 && u < 1);
+      s.wasNow = i === now ? i : -1;
       s.el.setAttribute('aria-hidden', String(i !== now));
       if (s.t === 'card' && !RM) s.el.style.setProperty('--py', ((k - i) * -16).toFixed(1) + 'px');
     });
@@ -286,10 +291,9 @@ if (sNow && sNow.t === 'card') {
     // sobre la foto oscura de cada portada de proyecto, los textos fijos pasan a blanco
     body.classList.toggle('on-scene', SL[now].t === 'chap' && scrollY > top - H * .45);
     curSlide = now;
-    if (kk !== target) raf = requestAnimationFrame(tick);
+    if (kk !== target) req();
   }
   let curSlide = 0, lastN = 0, lastP = null;
-  const req = () => { if (!raf) raf = requestAnimationFrame(tick); };
   addEventListener('scroll', req, { passive: true });
   addEventListener('touchend', () => { SL.forEach(s => { if (s.t !== 'card' && s.el.style.visibility === 'visible') syncVideo(s.el, true); }); }, { passive: true });
   addEventListener('resize', () => {
@@ -308,57 +312,130 @@ if (sNow && sNow.t === 'card') {
   const gctx = gota.getContext('2d'), gsrc = document.createElement('canvas'), GP = Math.round(GN * 1.5);
   gsrc.width = gsrc.height = GP;
   const gs = gsrc.getContext('2d', { willReadFrequently: true });
-  let gBox = null, gCopy = null, gK = 0, gVx = 0, gVy = 0;
-  // copia de la foto a su tamaño en pantalla, para no reescalarla en cada fotograma
-  function gotaCopy() {
-    const im = $('img', gBox); if (!im || !im.complete || !im.naturalWidth) return;
-    const r = im.getBoundingClientRect(), k = document.createElement('canvas');
-    k.width = Math.round(r.width * GD); k.height = Math.round(r.height * GD);
-    k.getContext('2d').drawImage(im, 0, 0, k.width, k.height); gCopy = k;
+  let mx = innerWidth / 2, my = innerHeight / 2; // posición del ratón
+  let gOn = false, gK = 0, gVx = 0, gVy = 0;
+  // copia de cada foto a su tamaño en pantalla, preparada fuera del hilo principal antes de que haga falta
+  const gCopies = new Map();
+  function gotaCopy(im, d) {
+    const w = Math.round(im.offsetWidth * d), h = Math.round(im.offsetHeight * d), k = im.currentSrc + w;
+    if (gCopies.has(k)) return gCopies.get(k);
+    if (!im.currentSrc || !w || !window.createImageBitmap) return null;
+    gCopies.set(k, null); if (gCopies.size > 14) gCopies.delete(gCopies.keys().next().value);
+    const s = Math.max(w / im.naturalWidth, h / im.naturalHeight), pos = getComputedStyle(im).objectPosition.split(' ').map(v => parseFloat(v) / 100);
+    const iw = Math.max(w, Math.round(im.naturalWidth * s)), ih = Math.max(h, Math.round(im.naturalHeight * s));
+    fetch(im.currentSrc).then(r => r.blob()).then(bl => createImageBitmap(bl, { resizeWidth: iw, resizeHeight: ih, resizeQuality: 'medium' })).then(bm => {
+      const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+      const g = cv.getContext('2d', { willReadFrequently: true });
+      g.drawImage(bm, (w - iw) * pos[0], (h - ih) * (pos[1] ?? .5)); bm.close(); // igual que object-fit: cover
+      gCopies.set(k, cv);
+    }).catch(() => {});
+    return null;
   }
-  // al tocar la foto, la gota deja la misma onda que en la portada
-  function gotaRing(box, e) {
+  let gWarm = -1;
+  function gotaWarm() {
+    if (gWarm === curSlide) return; gWarm = curSlide;
+    for (let i = curSlide - 1; i <= curSlide + 3; i++) {
+      const s = SL[i], im = s && $('img', s.el); if (!im) continue;
+      const go = () => gotaCopy(im, s.t === 'card' ? GD : 1);
+      if (im.complete && im.naturalWidth) go(); else im.addEventListener('load', go, { once: true });
+    }
+  }
+  // zona visible de una pantalla mientras entra (cortina, barrido u obturador)
+  function gotaClip(s) {
+    const r = s.r, l = s.el.classList;
+    if (l.contains('rv-l')) return [r * VW, 0, VW, VH];
+    if (l.contains('rv-c')) return [r * .5 * VW, r * .5 * VH, VW - r * .5 * VW, VH - r * .5 * VH];
+    return [0, r * VH, VW, VH];
+  }
+  const inBox = (x, y, b) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3];
+  const gotaLive = () => SL.filter(s => s.r < 1 && s.u < .95);
+  // ¿hay una foto justo debajo del cursor, ahora mismo?
+  function gotaOver(live) {
+    if (!body.classList.contains('entered') || scrollY < expo.offsetTop - 2 || $('.viewer.open, .panel.open, .index.open')) return null;
+    for (let i = live.length - 1; i >= 0; i--) {
+      const s = live[i]; if (!inBox(mx, my, gotaClip(s))) continue;
+      if (s.t !== 'card') { if (s.u < .5) return null; continue; }
+      const b = $('.ph', s.el).getBoundingClientRect();
+      if (s.u < .85 && inBox(mx, my, [b.left, b.top, b.right, b.bottom])) return s;
+    }
+    return null;
+  }
+  // al llegar a una foto, la gota deja la misma onda que en la portada
+  function gotaRing(s) {
     if (RM) return;
-    const r = box.getBoundingClientRect(), d = document.createElement('span'); d.className = 'drop ink';
-    d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+    const box = $('.ph', s.el), r = box.getBoundingClientRect(), d = document.createElement('span'); d.className = 'drop ink';
+    d.style.left = (mx - r.left) + 'px'; d.style.top = (my - r.top) + 'px';
     box.appendChild(d); setTimeout(() => d.remove(), 1800);
   }
-  function gotaOn(box, e) { gBox = box; gCopy = null; gotaCopy(); gotaRing(box, e); }
-  function gotaOff(box) { if (!box || box === gBox) gBox = null; }
-  function gotaDraw(x, y, now) {
-    gK += ((gBox ? 1 : 0) - gK) * (RM ? 1 : .16);
-    gota.style.opacity = gK < .02 ? 0 : Math.min(1, gK * 1.6);
-    if (gK < .02 || !gBox) { gota.style.transform = `translate(${x - GS / 2}px,${y - GS / 2}px) scale(${gK.toFixed(3)})`; return; }
-    if (!gCopy) { gotaCopy(); if (!gCopy) return; }
-    // el trozo de foto que queda bajo la gota (fuera de la foto, el papel)
-    const b = gBox.getBoundingClientRect(), r = $('img', gBox).getBoundingClientRect(), ox = x - GP / GD / 2, oy = y - GP / GD / 2;
-    gs.fillStyle = body.style.backgroundColor || TINT.none; gs.fillRect(0, 0, GP, GP);
-    gs.save(); gs.beginPath(); gs.rect((b.left - ox) * GD, (b.top - oy) * GD, b.width * GD, b.height * GD); gs.clip();
-    gs.drawImage(gCopy, (r.left - ox) * GD, (r.top - oy) * GD, r.width * GD, r.height * GD); gs.restore();
-    const S = gs.getImageData(0, 0, GP, GP).data, out = gctx.createImageData(GN, GN), D = out.data;
-    const t = RM ? 0 : now / 1000, R0 = GN * .4, C = GN / 2, CP = GP / 2;
-    for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) {
-      const dx = i + .5 - C, dy = j + .5 - C, d = Math.hypot(dx, dy); if (d > R0 * 1.2) continue;
+  // la lente: a dónde mira cada punto y cuánta luz recibe. Cambia despacio, así que se recalcula por franjas y no en cada fotograma
+  const out = gctx.createImageData(GN, GN), D = out.data;
+  const lens = () => ({ p: new Int32Array(GN * GN), x: new Float32Array(GN * GN), y: new Float32Array(GN * GN), s: new Float32Array(GN * GN), h: new Float32Array(GN * GN), a: new Uint8Array(GN * GN) });
+  let gA = lens(), gB = lens(), gRow = 0, gT = 0;
+  function lensRows(L, from, to, t) {
+    const R0 = GN * .4, C = GN / 2, CP = GP / 2;
+    for (let j = from; j < to; j++) for (let i = 0; i < GN; i++) {
+      const o = j * GN + i, dx = i + .5 - C, dy = j + .5 - C, d = Math.hypot(dx, dy); L.a[o] = 0; if (d > R0 * 1.2) continue;
       const a = Math.atan2(dy, dx);
       // contorno irregular que respira
       const R = R0 * (1 + .075 * Math.sin(2 * a + .7 + t * .9) + .05 * Math.sin(3 * a - 1.1 - t * .7) + .012 * Math.sin(5 * a + t * 1.3));
-      const q = d / R; if (d > R + 1) continue;
-      const m = Math.min(1, q), z = Math.sqrt(Math.max(0, 1 - m * m));
+      if (d > R + 1) continue;
+      const m = Math.min(1, d / R), z = Math.sqrt(Math.max(0, 1 - m * m)), nx = dx / R, ny = dy / R;
       // refracción: el centro acerca, el borde recoge lo que hay alrededor
       const f = .66 + .74 * Math.pow(m, 5);
-      const sx = Math.max(0, Math.min(GP - 2, CP + dx * f)), sy = Math.max(0, Math.min(GP - 2, CP + dy * f));
-      const x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0, p = (y0 * GP + x0) * 4, w = GP * 4;
-      const nx = dx / R, ny = dy / R;
+      const sx = Math.max(0, Math.min(GP - 2, CP + dx * f)), sy = Math.max(0, Math.min(GP - 2, CP + dy * f)), x0 = sx | 0, y0 = sy | 0;
+      L.p[o] = (y0 * GP + x0) * 4; L.x[o] = sx - x0; L.y[o] = sy - y0;
       // luz: borde en sombra arriba, claridad abajo, y dos reflejos
-      const shade = 1 - .5 * Math.pow(m, 7) * (.62 - ny * .5) + .3 * Math.pow(m, 3) * Math.max(0, ny * .8 + nx * .35) * (1 - Math.pow(m, 12));
-      const h1 = Math.exp(-((nx + .36) * (nx + .36) * 38 + (ny + .5) * (ny + .5) * 90)) * 225;
-      const h2 = Math.exp(-((nx - .42) * (nx - .42) * 70 + (ny - .56) * (ny - .56) * 160)) * 90;
-      const o = (j * GN + i) * 4;
-      for (let k = 0; k < 3; k++) {
-        const v = (S[p + k] * (1 - fx) + S[p + 4 + k] * fx) * (1 - fy) + (S[p + w + k] * (1 - fx) + S[p + w + 4 + k] * fx) * fy;
-        D[o + k] = v * shade + h1 + h2 + 6 * z;
+      L.s[o] = 1 - .5 * Math.pow(m, 7) * (.62 - ny * .5) + .3 * Math.pow(m, 3) * Math.max(0, ny * .8 + nx * .35) * (1 - Math.pow(m, 12));
+      L.h[o] = Math.exp(-((nx + .36) * (nx + .36) * 38 + (ny + .5) * (ny + .5) * 90)) * 225 + Math.exp(-((nx - .42) * (nx - .42) * 70 + (ny - .56) * (ny - .56) * 160)) * 90 + 6 * z;
+      L.a[o] = 255 * Math.max(0, Math.min(1, R + .5 - d));
+    }
+  }
+  lensRows(gA, 0, GN, 0);
+  function gotaLens(now) {
+    if (RM) return;
+    if (!gRow) gT = now / 1000;
+    const to = Math.min(GN, gRow + Math.ceil(GN / 5)); lensRows(gB, gRow, to, gT); gRow = to;
+    if (gRow >= GN) { const k = gA; gA = gB; gB = k; gRow = 0; }
+  }
+  function gotaDraw(x, y, now) {
+    gotaWarm();
+    const live = gotaLive(), over = gotaOver(live);
+    if (!!over !== gOn) { gOn = !!over; body.classList.toggle('con-gota', gOn); if (gOn) gotaRing(over); }
+    gK += ((gOn ? 1 : 0) - gK) * (RM ? 1 : .24);
+    gota.style.opacity = gK < .02 ? 0 : Math.min(1, gK * 1.6);
+    if (gK < .02) return;
+    // se recompone lo que hay en pantalla bajo la gota, capa por capa, también a mitad de un cambio de foto
+    const ox = x - GP / GD / 2, oy = y - GP / GD / 2;
+    gs.setTransform(1, 0, 0, 1, 0, 0); gs.globalAlpha = 1; gs.fillStyle = getComputedStyle(body).backgroundColor; gs.fillRect(0, 0, GP, GP);
+    gs.setTransform(GD, 0, 0, GD, -ox * GD, -oy * GD);
+    let clear = false; // la copia aún no está: agua transparente, que deja ver la página tal cual
+    live.forEach(s => {
+      const k = gotaClip(s);
+      gs.save(); gs.globalAlpha = Math.max(0, 1 - s.u * 1.05);
+      gs.beginPath(); gs.rect(k[0], k[1], k[2] - k[0], k[3] - k[1]); gs.clip();
+      if (s.t === 'card') {
+        const im = $('img', s.el), b = $('.ph', s.el).getBoundingClientRect(), r = im.getBoundingClientRect(), cv = gotaCopy(im, GD);
+        if (!cv && b.left < x + GS / 2 && b.right > x - GS / 2 && b.top < y + GS / 2 && b.bottom > y - GS / 2) clear = true;
+        gs.beginPath(); gs.rect(b.left, b.top, b.width, b.height); gs.clip();
+        if (cv) gs.drawImage(cv, r.left, r.top, r.width, r.height); else { gs.fillStyle = '#dcdcd9'; gs.fillRect(b.left, b.top, b.width, b.height); }
+        if (s.u > 0) { gs.fillStyle = `rgba(0,0,0,${s.u * .45})`; gs.fillRect(b.left, b.top, b.width, b.height); }
+      } else {
+        const sc = s.t === 'chap'; gs.fillStyle = sc ? '#0d0d0c' : getComputedStyle(body).backgroundColor; gs.fillRect(0, 0, VW, VH);
+        const im = sc && $('.hero img', s.el), cv = im && gotaCopy(im, 1);
+        if (cv) { const r = im.getBoundingClientRect(); gs.drawImage(cv, r.left, r.top, r.width, r.height); gs.fillStyle = 'rgba(0,0,0,.4)'; gs.fillRect(0, 0, VW, VH); }
       }
-      D[o + 3] = 255 * Math.max(0, Math.min(1, R + .5 - d));
+      gs.restore();
+    });
+    gotaLens(now);
+    const S = gs.getImageData(0, 0, GP, GP).data, w = GP * 4, G = gA;
+    for (let o = 0, n = GN * GN; o < n; o++) {
+      const al = G.a[o], q = o * 4; D[q + 3] = al; if (!al) continue;
+      if (clear) { const h = G.h[o], v = h > 12 ? 255 : 0; D[q] = D[q + 1] = D[q + 2] = v; D[q + 3] = Math.min(1, Math.max(h / 255, (1 - G.s[o]) * .9)) * al; continue; }
+      const p = G.p[o], fx = G.x[o], fy = G.y[o], sh = G.s[o], h = G.h[o];
+      const w1 = (1 - fx) * (1 - fy) * sh, w2 = fx * (1 - fy) * sh, w3 = (1 - fx) * fy * sh, w4 = fx * fy * sh;
+      D[q] = S[p] * w1 + S[p + 4] * w2 + S[p + w] * w3 + S[p + w + 4] * w4 + h;
+      D[q + 1] = S[p + 1] * w1 + S[p + 5] * w2 + S[p + w + 1] * w3 + S[p + w + 5] * w4 + h;
+      D[q + 2] = S[p + 2] * w1 + S[p + 6] * w2 + S[p + w + 2] * w3 + S[p + w + 6] * w4 + h;
     }
     gctx.putImageData(out, 0, 0);
     // al moverse se alarga un poco, como el agua
@@ -366,14 +443,20 @@ if (sNow && sNow.t === 'card') {
     gota.style.transform = `translate(${(x - GS / 2).toFixed(1)}px,${(y - GS / 2).toFixed(1)}px) rotate(${an}rad) scale(${(gK * (1 + sp)).toFixed(3)},${(gK * (1 - sp)).toFixed(3)}) rotate(${-an}rad)`;
   }
 if (FINE) {
-  const pvEl = document.getElementById('pv'); let cx = innerWidth / 2, cy = innerHeight / 2, mx = cx, my = cy;
+  const pvEl = document.getElementById('pv'); let cx = mx, cy = my;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mx = my = -999; });
+  let gx = cx, gy = cy, was = 0;
   requestAnimationFrame(function follow(now) {
-    const px = cx, py = cy;
+    requestAnimationFrame(follow); // primero se pide el siguiente: si la gota fallara, la página sigue
+    if (need) { need = false; tick(); }
+    const dt = Math.min(50, now - was || 16); was = now;
     cx += (mx - cx) * (RM ? 1 : .18); cy += (my - cy) * (RM ? 1 : .18);
-    gVx = cx - px; gVy = cy - py; gotaDraw(cx, cy, now);
+    // la gota va casi pegada a la mano, igual en pantallas de 60 o 120 Hz
+    const g = RM ? 1 : 1 - Math.exp(-dt / 28), px = gx, py = gy;
+    gx += (mx - gx) * g; gy += (my - gy) * g; gVx = (gx - px) * 16 / dt; gVy = (gy - py) * 16 / dt;
+    gotaDraw(gx, gy, now);
     if (pvEl.classList.contains('on')) { pvEl.style.left = cx.toFixed(1) + 'px'; pvEl.style.top = cy.toFixed(1) + 'px'; }
-    requestAnimationFrame(follow);
   });
 }
 
@@ -446,7 +529,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     $('#v-next').style.visibility = i === PH.length - 1 ? 'hidden' : '';
     if (!RM) vImg.animate([{ opacity: 0, transform: `translateX(${d * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,.8,.24,1)' });
   }
-  function openViewer(i) { gotaOff(); viewer.classList.add('open'); show(i); $('#v-close').focus(); req(); }
+  function openViewer(i) { viewer.classList.add('open'); show(i); $('#v-close').focus(); req(); }
   const closeViewer = () => { viewer.classList.remove('open'); goTo(vi); req(); };
   $('#v-close').onclick = closeViewer; $('#v-stage').onclick = closeViewer;
   $('#v-prev').onclick = () => show(vi - 1, -1); $('#v-next').onclick = () => show(vi + 1, 1);

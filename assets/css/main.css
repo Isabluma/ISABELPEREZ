@@ -105,7 +105,7 @@ body{transition:background-color 1.4s ease}
   will-change:clip-path,transform,opacity}
 .slide.now{pointer-events:auto}
 .card figure{display:grid;gap:12px;margin:0;transform:translate(calc(var(--ox,0vw) * var(--om,1)),calc(var(--oy,0vh) * var(--om,1)));cursor:pointer}
-@media (hover:hover) and (pointer:fine){.card .ph{cursor:none}}
+.con-gota .expo,.con-gota .card figure{cursor:none}
 .card .ph{position:relative;overflow:hidden;background:#dcdcd9;filter:brightness(calc(1 - var(--u,0) * .45));clip-path:inset(0);transition:clip-path .8s var(--ease)}
 .card figure:hover .ph{clip-path:inset(1.4%)}
 .card img{display:block;object-fit:cover;transform:translateY(var(--py,0px)) scale(calc(1.14 - (1 - var(--r,1)) * .1))}
