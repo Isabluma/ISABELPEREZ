@@ -53,6 +53,10 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Natalia: the vertical near-duplicate (nat-02-sentada) is out; 4 photos, 49 in total. File kept in assets/img (2026-12-27).
 - Phones: the menu stays visible while scrolling; project name and photo count show bottom left (2026-12-27).
 - Closing screen shows her email only, no invitation line: Isabel's choice (2026-12-27).
+- Spanish uses Spanish words: "Redacción creativa", "Boletines y correos", "Lema", "Asunto de correo", "Textos y
+  fotografía". Page title, photo descriptions and labels follow the language: add every new photo to `ALT_EN` in main.js.
+- Bali motorbike photo: it is a girl ("una niña") (2026-12-27).
+- Entrance: the two enter buttons are what stands out; "Mejor con auriculares" is white but small and quiet (2026-12-27).
 - One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
 
 ## Every edit

@@ -77,9 +77,9 @@ ul{padding:0;list-style:none}
 .gate .q{font:700 clamp(30px,4.4vw,64px)/.95 var(--d);letter-spacing:-.03em;text-transform:none;max-width:14ch}
 .gate .s{color:rgba(255,255,255,.55);max-width:34ch}
 .gate .opts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
-.gate button{padding:13px 20px;border:1px solid rgba(255,255,255,.5);border-radius:999px;transition:background .3s,color .3s}
+.gate button{padding:clamp(14px,1.2vw,17px) clamp(17px,2vw,28px);font-size:clamp(11.5px,.95vw,14px);border:1px solid #fff;border-radius:999px;transition:background .3s,color .3s}
 .gate button:hover,.gate button:focus-visible{background:#fff;color:#000}
-.gate .hp{color:rgba(255,255,255,.38);font-size:10px}
+.gate .hp{color:#fff;font-size:10px;font-weight:400}
 
 /* ---------- experiencia: gotas sobre la portada ---------- */
 .drop{position:absolute;z-index:1;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px solid rgba(255,255,255,.6);
@@ -242,7 +242,7 @@ body{transition:background-color 1.4s ease}
 .langs button.on{opacity:1;text-decoration:underline;text-underline-offset:3px}
 .langs button:hover{opacity:1}
 .gate-lang{position:absolute;top:max(22px,env(safe-area-inset-top));right:22px;color:#fff}
-.gate .gate-lang button{padding:6px 2px;border:0;border-radius:0;background:none;color:#fff}
+.gate .gate-lang button{padding:6px 2px;font-size:11px;border:0;border-radius:0;background:none;color:#fff}
 .gate .gate-lang button:hover,.gate .gate-lang button:focus-visible{background:none;color:#fff;opacity:1}
 @media (max-width:760px){.tr{gap:8px!important;letter-spacing:.01em}.tr .langs{gap:3px;margin-right:4px}}
 
