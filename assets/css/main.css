@@ -156,7 +156,11 @@ body{transition:background-color 1.4s ease}
   transition:opacity .35s,transform .5s var(--ease)}
 .pv.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .pv img{display:block;width:100%;height:auto}
-@media (max-width:760px){.where{display:none}}
+/* teléfono: el menú no se esconde al bajar, y abajo a la izquierda se lee en qué proyecto y foto estás */
+@media (max-width:760px){
+  .nav-up .tr{transform:none;opacity:1;pointer-events:auto}
+  .where{top:auto;bottom:max(var(--gut),env(safe-area-inset-bottom));writing-mode:horizontal-tb;transform:none;gap:6px;white-space:nowrap;font-size:10px;letter-spacing:.01em}
+}
 @media (hover:none){.pv{display:none}}
 .endcard .row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:baseline;margin-top:18px}
 .endcard .row>*{margin:0;border-bottom:1px solid currentColor;padding-bottom:3px;line-height:1.4}

@@ -51,6 +51,7 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   and clear, so they stay readable. Isabel loves the design, the magnifying effect and its fluidity at any scroll
   speed: keep all three (2026-12-27).
 - Natalia: the vertical near-duplicate (nat-02-sentada) is out; 4 photos, 49 in total. File kept in assets/img (2026-12-27).
+- Phones: the menu stays visible while scrolling; project name and photo count show bottom left (2026-12-27).
 - One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
 
 ## Every edit
