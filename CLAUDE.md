@@ -30,8 +30,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Preferred project label: "Selected Work" (not yet implemented; site says Obra / Work)
 - Bali: the surfer photo should hold balanced visual weight with the others
 - The Table Club is a REAL brand Isabel founded and built from the ground up (strategy, creative direction, visual
-  identity, storytelling, digital presence, business development). Both logos are correct. Images are a mix; exact credit
-  line pending her answer. The man-dining photo and the travel-publication exercise are out; 4 photos, 48 in total (2026-12-27).
+  identity, storytelling, digital presence, business development). Both logos are correct. Images: photography and
+  digital compositing, no AI (confirmed by her). Opening line stays as is for now. The man-dining photo and the travel-publication exercise are out; 4 photos, 48 in total (2026-12-27).
   Brand lines are translated in ES ("Siempre hay sitio para uno más", "Días lentos, compartidos", "Elige seis");
   product names stay ("The Olive Hour", "The Table Club"). Description paragraph is Isabel's own text in ES,
   with a matching poetic EN version (2026-12-03).

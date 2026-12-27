@@ -667,6 +667,8 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "guate-prose": "<p>Once again I understood that to travel is not to move through the world.<br>It is to let the world move through you.</p><p>Because suddenly a mountain reminds you how small you are.<br>An ancient language makes the past audible.<br>And a stranger’s face hands you back something you thought was only yours…<br>sorrow, joy, hope, weariness, love.</p><p class=\"s\">We go looking for landscapes<br>and come home with kin.</p><p>I love getting lost in places I’ve never called home. Each time I step outside my life, I return to it deeper. As if the soul needed other geographies to remember it belongs to something far larger than itself.<br>Maybe that is what travel is… coming close enough to other lives to find that none of them is truly foreign.</p><p class=\"s\">The farther I go,<br>the more the world feels like home.</p>",
     "table-k": "03 — Branding",
     "table-prose": "<p>A weekly meal brand. The writing starts from a simple gesture: making room for one more at the table.</p>",
+    "t-r6": "Images",
+    "t-v6": "Photography and digital compositing",
     "t-r1": "Tagline",
     "t-r0": "My work",
     "t-v0": "Strategy, creative direction, visual identity, writing, digital presence and business development",
