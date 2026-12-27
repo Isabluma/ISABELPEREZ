@@ -96,21 +96,21 @@ function prime(el) {
   ].map(([p,f,w,h,alt,vh,y,gap], i) => ({ p, src:f, w, h, alt, vh, y, gap, i }));
   /* tus palabras para cada foto (se ven al abrirla en grande) */
   const CAPS = [
-    'Lo sagrado está abajo. A ras de calle.',
-    'Entre dioses tallados y cables enredados.',
-    'Ojos de no saber que ya son memoria para alguien.',
-    'Una forma más desnuda de estar viva.',
-    'Quedarse mirando.',
-    'Incluso el caos tiene pulso.',
-    'Es permitir que el mundo se mueva dentro de uno.',
-    'Algo mucho más grande que sí misma.',
-    'La alegría, la esperanza, el cansancio, el amor.',
-    'Me gusta tanto perderme en lugares ajenos.',
-    'La historia empezó mucho antes de tu llegada.',
-    'El rostro de un desconocido te devuelve algo que creías tuyo.',
-    'Acercarse lo suficiente a otras vidas.',
-    'Ninguna nos es completamente ajena.',
-    'Cuanto más lejos voy, más familiar se vuelve el mundo.',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
     'Por dentro, un poco de ceremonia para un día cualquiera.',
     'Días lentos, compartidos.',
     'The Olive Hour',
@@ -762,21 +762,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "end-svc": "Services",
     "end-about": "About",
     "end-back": "Back to the rain ↑",
-    "cap-0": "The sacred is low. Street-level.",
-    "cap-1": "Between carved gods and tangled wires.",
-    "cap-2": "Eyes that do not know they are already someone’s memory.",
-    "cap-3": "To be alive in a barer way.",
-    "cap-4": "To stay, and look.",
-    "cap-5": "Even chaos has a pulse.",
-    "cap-6": "To let the world move through you.",
-    "cap-7": "Something far larger than itself.",
-    "cap-8": "Joy, hope, weariness, love.",
-    "cap-9": "I love getting lost in places I’ve never called home.",
-    "cap-10": "An ancient language makes the past audible.",
-    "cap-11": "A stranger’s face hands you back something you thought was yours.",
-    "cap-12": "Coming close enough to other lives.",
-    "cap-13": "None of them is truly foreign.",
-    "cap-14": "The farther I go, the more the world feels like home.",
     "cap-15": "Inside, a little ceremony for an ordinary day.",
     "cap-16": "Slow days, shared.",
     "cap-18": "Market Finds. Made to Share.",
@@ -867,4 +852,9 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
   let savedLang = null;
   try { savedLang = localStorage.getItem('ip-lang'); } catch (e) {}
   setLang(savedLang === 'en' || savedLang === 'es' ? savedLang : ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'));
+
+  /* PRUEBA: comparar títulos. No va a la página publicada */
+  const bar = document.createElement('div'); bar.className = 'letras';
+  bar.innerHTML = '<span>Títulos</span><button class="on">A</button><button>B</button>'; body.appendChild(bar);
+  $$('button', bar).forEach((b, k, all) => b.addEventListener('click', () => { document.documentElement.classList.toggle('todo', k === 1); all.forEach(x => x.classList.toggle('on', x === b)); size(); req(); }));
 })();
