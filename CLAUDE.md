@@ -89,6 +89,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Step 32: one single paper white (`--bg`) behind every project; no tint per project (2026-12-27).
 - Step 34: services cut from 15 to 6, two per block, each with proof on the site; weddings only as "Retrato y bodas íntimas". No separate
   commissions page and no example links next to the services: she declined both (2026-12-27).
+- Step 35: "Vivo en Miami. Trabajo aquí y donde haga falta." above the email in About. She travels for work. City only, no "working on now"
+  line (2026-12-27).
 - One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
 - The 39-step checklist is the guide: name the step number each time, and tick it off when it closes (2026-12-27).
 - No dashes (—, –, -) as punctuation in her essays or visible texts: they read as AI to her. Use her own punctuation: period, comma,
