@@ -313,6 +313,7 @@ if (sNow && sNow.t === 'card') {
   gsrc.width = gsrc.height = GP;
   const gs = gsrc.getContext('2d', { willReadFrequently: true });
   let mx = innerWidth / 2, my = innerHeight / 2; // posición del ratón
+  let gSeen = false, gHot = false, gDown = false, gW = 1; // ratón visto, sobre un enlace, pulsado; 1 = agua, 0 = foto
   let gOn = false, gK = 0, gVx = 0, gVy = 0;
   // copia de cada foto a su tamaño en pantalla, preparada fuera del hilo principal antes de que haga falta
   const gCopies = new Map();
@@ -369,7 +370,7 @@ if (sNow && sNow.t === 'card') {
   }
   // la lente: a dónde mira cada punto y cuánta luz recibe. Cambia despacio, así que se recalcula por franjas y no en cada fotograma
   const out = gctx.createImageData(GN, GN), D = out.data;
-  const lens = () => ({ p: new Int32Array(GN * GN), x: new Float32Array(GN * GN), y: new Float32Array(GN * GN), s: new Float32Array(GN * GN), h: new Float32Array(GN * GN), a: new Uint8Array(GN * GN) });
+  const lens = () => ({ p: new Int32Array(GN * GN), x: new Float32Array(GN * GN), y: new Float32Array(GN * GN), s: new Float32Array(GN * GN), h: new Float32Array(GN * GN), e: new Float32Array(GN * GN), a: new Uint8Array(GN * GN) });
   let gA = lens(), gB = lens(), gRow = 0, gT = 0;
   function lensRows(L, from, to, t) {
     const R0 = GN * .4, C = GN / 2, CP = GP / 2;
@@ -387,10 +388,22 @@ if (sNow && sNow.t === 'card') {
       // luz: borde en sombra arriba, claridad abajo, y dos reflejos
       L.s[o] = 1 - .5 * Math.pow(m, 7) * (.62 - ny * .5) + .3 * Math.pow(m, 3) * Math.max(0, ny * .8 + nx * .35) * (1 - Math.pow(m, 12));
       L.h[o] = Math.exp(-((nx + .36) * (nx + .36) * 38 + (ny + .5) * (ny + .5) * 90)) * 225 + Math.exp(-((nx - .42) * (nx - .42) * 70 + (ny - .56) * (ny - .56) * 160)) * 90 + 6 * z;
+      L.e[o] = Math.pow(m, 9) * (.16 + .5 * Math.max(0, ny * .75 + nx * .45));
       L.a[o] = 255 * Math.max(0, Math.min(1, R + .5 - d));
     }
   }
   lensRows(gA, 0, GN, 0);
+  // mapa de la lupa para el resto de la página: el centro acerca y hacia el borde deja de desviar
+  const lupa = $('#gota-lupa');
+  if (FINE) {
+    const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n;
+    const g = cv.getContext('2d'), im = g.createImageData(n, n);
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+      const X = (i + .5) / n * 2 - 1, Y = (j + .5) / n * 2 - 1, d = Math.min(1, Math.hypot(X, Y)), f = -.34 * 32 / 13 * Math.pow(1 - d * d, 1.5), q = (j * n + i) * 4;
+      im.data[q] = 128 + 127 * Math.max(-1, Math.min(1, X * f)); im.data[q + 1] = 128 + 127 * Math.max(-1, Math.min(1, Y * f)); im.data[q + 2] = 128; im.data[q + 3] = 255;
+    }
+    g.putImageData(im, 0, 0); $('#lupa-map').setAttribute('href', cv.toDataURL());
+  }
   function gotaLens(now) {
     if (RM) return;
     if (!gRow) gT = now / 1000;
@@ -400,15 +413,27 @@ if (sNow && sNow.t === 'card') {
   function gotaDraw(x, y, now) {
     gotaWarm();
     const live = gotaLive(), over = gotaOver(live);
-    if (!!over !== gOn) { gOn = !!over; body.classList.toggle('con-gota', gOn); if (gOn) gotaRing(over); }
-    gK += ((gOn ? 1 : 0) - gK) * (RM ? 1 : .24);
-    gota.style.opacity = gK < .02 ? 0 : Math.min(1, gK * 1.6);
+    if (!!over !== gOn) { gOn = !!over; if (gOn) gotaRing(over); }
+    // sobre una foto, entera; en el resto, algo menor; sobre un enlace, pequeña y precisa
+    const size = !gSeen || mx < 0 ? 0 : (gOn ? 1 : gHot ? .46 : .74) * (gDown ? .86 : 1);
+    gK += (size - gK) * (RM ? 1 : .24);
+    gW += ((gOn ? 0 : 1) - gW) * (RM ? 1 : .3); if (gW > .99) gW = 1; if (gW < .01) gW = 0;
+    gota.style.opacity = gK < .02 ? 0 : Math.min(1, gK * 2.4);
+    lupa.style.visibility = gK > .02 && gW > 0 ? 'visible' : 'hidden';
+    lupa.style.opacity = gHot && !gOn ? 0 : 1; // sobre un enlace, agua limpia: se lee tal cual
     if (gK < .02) return;
+    // al moverse se alarga un poco, como el agua
+    const sp = Math.min(.16, Math.hypot(gVx, gVy) * .006), an = Math.atan2(gVy, gVx);
+    const form = `rotate(${an}rad) scale(${(gK * (1 + sp)).toFixed(3)},${(gK * (1 - sp)).toFixed(3)}) rotate(${-an}rad)`;
+    gota.style.transform = `translate(${(x - GS / 2).toFixed(1)}px,${(y - GS / 2).toFixed(1)}px) ${form}`;
+    lupa.style.transform = `translate(${(x - 32).toFixed(1)}px,${(y - 32).toFixed(1)}px) scale(${gK.toFixed(3)})`;
+    gotaLens(now);
+    let clear = false; // la copia aún no está: agua transparente, que deja ver la página tal cual
+    if (gW < 1) {
     // se recompone lo que hay en pantalla bajo la gota, capa por capa, también a mitad de un cambio de foto
     const ox = x - GP / GD / 2, oy = y - GP / GD / 2;
     gs.setTransform(1, 0, 0, 1, 0, 0); gs.globalAlpha = 1; gs.fillStyle = getComputedStyle(body).backgroundColor; gs.fillRect(0, 0, GP, GP);
     gs.setTransform(GD, 0, 0, GD, -ox * GD, -oy * GD);
-    let clear = false; // la copia aún no está: agua transparente, que deja ver la página tal cual
     live.forEach(s => {
       const k = gotaClip(s);
       gs.save(); gs.globalAlpha = Math.max(0, 1 - s.u * 1.05);
@@ -426,25 +451,36 @@ if (sNow && sNow.t === 'card') {
       }
       gs.restore();
     });
-    gotaLens(now);
-    const S = gs.getImageData(0, 0, GP, GP).data, w = GP * 4, G = gA;
+    }
+    const wet = clear ? 1 : gW, G = gA, w = GP * 4, S = wet < 1 ? gs.getImageData(0, 0, GP, GP).data : null;
     for (let o = 0, n = GN * GN; o < n; o++) {
-      const al = G.a[o], q = o * 4; D[q + 3] = al; if (!al) continue;
-      if (clear) { const h = G.h[o], v = h > 12 ? 255 : 0; D[q] = D[q + 1] = D[q + 2] = v; D[q + 3] = Math.min(1, Math.max(h / 255, (1 - G.s[o]) * .9)) * al; continue; }
-      const p = G.p[o], fx = G.x[o], fy = G.y[o], sh = G.s[o], h = G.h[o];
+      const al = G.a[o], q = o * 4; if (!al) { D[q + 3] = 0; continue; }
+      const h = G.h[o], sh = G.s[o];
+      // agua sola: sombra en el borde alto, un filo de luz en el bajo y los reflejos
+      let v = 0, a = 0;
+      if (wet > 0) { const li = Math.max(h / 255, G.e[o]), da = Math.max(0, 1 - sh) * .8; a = li + da * (1 - li); v = a > 0 ? 255 * li / a : 0; if (a > 1) a = 1; }
+      if (wet === 1) { D[q] = D[q + 1] = D[q + 2] = v; D[q + 3] = a * al; continue; }
+      const p = G.p[o], fx = G.x[o], fy = G.y[o];
       const w1 = (1 - fx) * (1 - fy) * sh, w2 = fx * (1 - fy) * sh, w3 = (1 - fx) * fy * sh, w4 = fx * fy * sh;
-      D[q] = S[p] * w1 + S[p + 4] * w2 + S[p + w] * w3 + S[p + w + 4] * w4 + h;
-      D[q + 1] = S[p + 1] * w1 + S[p + 5] * w2 + S[p + w + 1] * w3 + S[p + w + 5] * w4 + h;
-      D[q + 2] = S[p + 2] * w1 + S[p + 6] * w2 + S[p + w + 2] * w3 + S[p + w + 6] * w4 + h;
+      const A = (1 - wet) + wet * a, k1 = (1 - wet) / A, k2 = wet * a * v / A;
+      D[q] = (S[p] * w1 + S[p + 4] * w2 + S[p + w] * w3 + S[p + w + 4] * w4 + h) * k1 + k2;
+      D[q + 1] = (S[p + 1] * w1 + S[p + 5] * w2 + S[p + w + 1] * w3 + S[p + w + 5] * w4 + h) * k1 + k2;
+      D[q + 2] = (S[p + 2] * w1 + S[p + 6] * w2 + S[p + w + 2] * w3 + S[p + w + 6] * w4 + h) * k1 + k2;
+      D[q + 3] = A * al;
     }
     gctx.putImageData(out, 0, 0);
-    // al moverse se alarga un poco, como el agua
-    const sp = Math.min(.16, Math.hypot(gVx, gVy) * .006), an = Math.atan2(gVy, gVx);
-    gota.style.transform = `translate(${(x - GS / 2).toFixed(1)}px,${(y - GS / 2).toFixed(1)}px) rotate(${an}rad) scale(${(gK * (1 + sp)).toFixed(3)},${(gK * (1 - sp)).toFixed(3)}) rotate(${-an}rad)`;
   }
 if (FINE) {
   const pvEl = document.getElementById('pv'); let cx = mx, cy = my;
-  addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
+  let fail = false;
+  addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch') return;
+    mx = e.clientX; my = e.clientY;
+    if (!gSeen && !fail) { gSeen = true; gx = cx = mx; gy = cy = my; body.classList.add('con-gota'); }
+  }, { passive: true });
+  addEventListener('pointerover', e => { gHot = !!(e.target.closest && e.target.closest('a,button')); }, { passive: true });
+  addEventListener('pointerdown', () => { gDown = true; }, { passive: true });
+  ['pointerup', 'pointercancel', 'blur'].forEach(ev => addEventListener(ev, () => { gDown = false; }, { passive: true }));
   document.documentElement.addEventListener('pointerleave', () => { mx = my = -999; });
   let gx = cx, gy = cy, was = 0;
   requestAnimationFrame(function follow(now) {
@@ -453,9 +489,10 @@ if (FINE) {
     const dt = Math.min(50, now - was || 16); was = now;
     cx += (mx - cx) * (RM ? 1 : .18); cy += (my - cy) * (RM ? 1 : .18);
     // la gota va casi pegada a la mano, igual en pantallas de 60 o 120 Hz
-    const g = RM ? 1 : 1 - Math.exp(-dt / 28), px = gx, py = gy;
+    const g = RM ? 1 : 1 - Math.exp(-dt / 13), px = gx, py = gy;
     gx += (mx - gx) * g; gy += (my - gy) * g; gVx = (gx - px) * 16 / dt; gVy = (gy - py) * 16 / dt;
-    gotaDraw(gx, gy, now);
+    // si algo fallara, vuelve el cursor normal y la página sigue
+    if (!fail) try { gotaDraw(gx, gy, now); } catch (e) { fail = true; gota.style.opacity = 0; lupa.style.visibility = 'hidden'; body.classList.remove('con-gota'); }
     if (pvEl.classList.contains('on')) { pvEl.style.left = cx.toFixed(1) + 'px'; pvEl.style.top = cy.toFixed(1) + 'px'; }
   });
 }

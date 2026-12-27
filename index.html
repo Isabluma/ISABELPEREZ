@@ -86,8 +86,10 @@
 </section>
 </main>
 
-<!-- gota de agua: acompaña al cursor sobre las fotos y deja ver a través -->
+<!-- gota de agua: es el cursor en toda la página y deja ver a través (solo con ratón) -->
+<div class="gota-lupa" id="gota-lupa" aria-hidden="true"></div>
 <canvas class="gota" id="gota" aria-hidden="true"></canvas>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="lupa" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feImage id="lupa-map" x="0" y="0" width="64" height="64" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="26" xChannelSelector="R" yChannelSelector="G"/><feConvolveMatrix order="3" kernelMatrix="1 2 1 2 4 2 1 2 1" preserveAlpha="true" edgeMode="duplicate"/></filter></svg>
 
 <!-- índice -->
 <div class="index" id="index" role="dialog" aria-modal="true" hidden aria-label="Índice de fotografías">
