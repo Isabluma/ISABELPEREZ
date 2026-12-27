@@ -199,7 +199,7 @@ PH.forEach(ph => {
   el.innerHTML = `<figure${NZ.has(ph.src) ? ' class="nz"' : ''} style="--ox:${o[0]}vw;--oy:${o[1]}vh"><div class="ph"><img data-src="${IMG(ph.src, 960)}" data-srcset="${SRCSET(ph.src)}" data-sizes="(max-width: 760px) 86vw, 50vw" alt="${ph.alt}" width="${ph.w}" height="${ph.h}" decoding="async"></div><figcaption class="cap"><span class="n">${String(ph.i + 1).padStart(2,'0')}</span><span class="w" data-i18n="cap-${ph.i}">${CAPS[ph.i] || ''}</span></figcaption></figure>`;
   const fig = $('figure', el);
   fig.addEventListener('click', () => openViewer(ph.i));
-  if (FINE) { fig.addEventListener('pointerenter', () => cur.classList.add('on')); fig.addEventListener('pointerleave', () => cur.classList.remove('on')); }
+  if (FINE) { const box = $('.ph', fig); box.addEventListener('pointerenter', e => gotaOn(box, e)); box.addEventListener('pointerleave', () => gotaOff(box)); }
   ph.el = el; ph.s = SL.length; track.appendChild(el); SL.push({ el, p: ph.p, t: 'card', ph });
 });
 interval();
@@ -302,16 +302,79 @@ if (sNow && sNow.t === 'card') {
   addEventListener('load', () => { size(); req(); });
 
   /* cursor */
-  const cur = $('#cur');
+  /* la gota: una lente de agua. Cada punto toma su color de la foto que hay debajo, desviado como lo desvía una gota real */
+  const gota = $('#gota'), GS = 88, GD = Math.min(2, window.devicePixelRatio || 1), GN = Math.round(GS * GD);
+  gota.width = gota.height = GN;
+  const gctx = gota.getContext('2d'), gsrc = document.createElement('canvas'), GP = Math.round(GN * 1.5);
+  gsrc.width = gsrc.height = GP;
+  const gs = gsrc.getContext('2d', { willReadFrequently: true });
+  let gBox = null, gCopy = null, gK = 0, gVx = 0, gVy = 0;
+  // copia de la foto a su tamaño en pantalla, para no reescalarla en cada fotograma
+  function gotaCopy() {
+    const im = $('img', gBox); if (!im || !im.complete || !im.naturalWidth) return;
+    const r = im.getBoundingClientRect(), k = document.createElement('canvas');
+    k.width = Math.round(r.width * GD); k.height = Math.round(r.height * GD);
+    k.getContext('2d').drawImage(im, 0, 0, k.width, k.height); gCopy = k;
+  }
+  // al tocar la foto, la gota deja la misma onda que en la portada
+  function gotaRing(box, e) {
+    if (RM) return;
+    const r = box.getBoundingClientRect(), d = document.createElement('span'); d.className = 'drop ink';
+    d.style.left = (e.clientX - r.left) + 'px'; d.style.top = (e.clientY - r.top) + 'px';
+    box.appendChild(d); setTimeout(() => d.remove(), 1800);
+  }
+  function gotaOn(box, e) { gBox = box; gCopy = null; gotaCopy(); gotaRing(box, e); }
+  function gotaOff(box) { if (!box || box === gBox) gBox = null; }
+  function gotaDraw(x, y, now) {
+    gK += ((gBox ? 1 : 0) - gK) * (RM ? 1 : .16);
+    gota.style.opacity = gK < .02 ? 0 : Math.min(1, gK * 1.6);
+    if (gK < .02 || !gBox) { gota.style.transform = `translate(${x - GS / 2}px,${y - GS / 2}px) scale(${gK.toFixed(3)})`; return; }
+    if (!gCopy) { gotaCopy(); if (!gCopy) return; }
+    // el trozo de foto que queda bajo la gota (fuera de la foto, el papel)
+    const b = gBox.getBoundingClientRect(), r = $('img', gBox).getBoundingClientRect(), ox = x - GP / GD / 2, oy = y - GP / GD / 2;
+    gs.fillStyle = body.style.backgroundColor || TINT.none; gs.fillRect(0, 0, GP, GP);
+    gs.save(); gs.beginPath(); gs.rect((b.left - ox) * GD, (b.top - oy) * GD, b.width * GD, b.height * GD); gs.clip();
+    gs.drawImage(gCopy, (r.left - ox) * GD, (r.top - oy) * GD, r.width * GD, r.height * GD); gs.restore();
+    const S = gs.getImageData(0, 0, GP, GP).data, out = gctx.createImageData(GN, GN), D = out.data;
+    const t = RM ? 0 : now / 1000, R0 = GN * .4, C = GN / 2, CP = GP / 2;
+    for (let j = 0; j < GN; j++) for (let i = 0; i < GN; i++) {
+      const dx = i + .5 - C, dy = j + .5 - C, d = Math.hypot(dx, dy); if (d > R0 * 1.2) continue;
+      const a = Math.atan2(dy, dx);
+      // contorno irregular que respira
+      const R = R0 * (1 + .075 * Math.sin(2 * a + .7 + t * .9) + .05 * Math.sin(3 * a - 1.1 - t * .7) + .012 * Math.sin(5 * a + t * 1.3));
+      const q = d / R; if (d > R + 1) continue;
+      const m = Math.min(1, q), z = Math.sqrt(Math.max(0, 1 - m * m));
+      // refracción: el centro acerca, el borde recoge lo que hay alrededor
+      const f = .66 + .74 * Math.pow(m, 5);
+      const sx = Math.max(0, Math.min(GP - 2, CP + dx * f)), sy = Math.max(0, Math.min(GP - 2, CP + dy * f));
+      const x0 = sx | 0, y0 = sy | 0, fx = sx - x0, fy = sy - y0, p = (y0 * GP + x0) * 4, w = GP * 4;
+      const nx = dx / R, ny = dy / R;
+      // luz: borde en sombra arriba, claridad abajo, y dos reflejos
+      const shade = 1 - .5 * Math.pow(m, 7) * (.62 - ny * .5) + .3 * Math.pow(m, 3) * Math.max(0, ny * .8 + nx * .35) * (1 - Math.pow(m, 12));
+      const h1 = Math.exp(-((nx + .36) * (nx + .36) * 38 + (ny + .5) * (ny + .5) * 90)) * 225;
+      const h2 = Math.exp(-((nx - .42) * (nx - .42) * 70 + (ny - .56) * (ny - .56) * 160)) * 90;
+      const o = (j * GN + i) * 4;
+      for (let k = 0; k < 3; k++) {
+        const v = (S[p + k] * (1 - fx) + S[p + 4 + k] * fx) * (1 - fy) + (S[p + w + k] * (1 - fx) + S[p + w + 4 + k] * fx) * fy;
+        D[o + k] = v * shade + h1 + h2 + 6 * z;
+      }
+      D[o + 3] = 255 * Math.max(0, Math.min(1, R + .5 - d));
+    }
+    gctx.putImageData(out, 0, 0);
+    // al moverse se alarga un poco, como el agua
+    const sp = Math.min(.16, Math.hypot(gVx, gVy) * .006), an = Math.atan2(gVy, gVx);
+    gota.style.transform = `translate(${(x - GS / 2).toFixed(1)}px,${(y - GS / 2).toFixed(1)}px) rotate(${an}rad) scale(${(gK * (1 + sp)).toFixed(3)},${(gK * (1 - sp)).toFixed(3)}) rotate(${-an}rad)`;
+  }
 if (FINE) {
   const pvEl = document.getElementById('pv'); let cx = innerWidth / 2, cy = innerHeight / 2, mx = cx, my = cy;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
-  (function follow() {
+  requestAnimationFrame(function follow(now) {
+    const px = cx, py = cy;
     cx += (mx - cx) * (RM ? 1 : .18); cy += (my - cy) * (RM ? 1 : .18);
-    cur.style.left = cx.toFixed(1) + 'px'; cur.style.top = cy.toFixed(1) + 'px';
+    gVx = cx - px; gVy = cy - py; gotaDraw(cx, cy, now);
     if (pvEl.classList.contains('on')) { pvEl.style.left = cx.toFixed(1) + 'px'; pvEl.style.top = cy.toFixed(1) + 'px'; }
     requestAnimationFrame(follow);
-  })();
+  });
 }
 
 /* flechas del teclado: de escena en escena */
@@ -383,7 +446,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     $('#v-next').style.visibility = i === PH.length - 1 ? 'hidden' : '';
     if (!RM) vImg.animate([{ opacity: 0, transform: `translateX(${d * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,.8,.24,1)' });
   }
-  function openViewer(i) { cur.classList.remove('on'); viewer.classList.add('open'); show(i); $('#v-close').focus(); req(); }
+  function openViewer(i) { gotaOff(); viewer.classList.add('open'); show(i); $('#v-close').focus(); req(); }
   const closeViewer = () => { viewer.classList.remove('open'); goTo(vi); req(); };
   $('#v-close').onclick = closeViewer; $('#v-stage').onclick = closeViewer;
   $('#v-prev').onclick = () => show(vi - 1, -1); $('#v-next').onclick = () => show(vi + 1, 1);
@@ -462,7 +525,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "nav-about": "About",
     "bl": "Copywriter &amp; photographer",
     "hint": "Scroll",
-    "cur": "View",
     "close": "Close",
     "v-prev": "← Previous",
     "v-next": "Next →",
