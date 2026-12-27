@@ -44,7 +44,7 @@ function prime(el) {
   const CH = {
     bali:  { n:'01', t:'Bali', s:'Iba pasando la vida', m:'Fotografía y ensayo', read:'p-bali', readT:'Leer el ensayo' },
     guate: { n:'02', t:'Guatemala', s:'Orilla de fuego', m:'Fotografía y ensayo', read:'p-guate', readT:'Leer «Poesía geográfica»' },
-    table: { n:'03', t:'The Table Club', s:'Concepto, identidad y escritura de marca', m:'Textos y fotografía', read:'p-table', readT:'Ver los textos' },
+    table: { n:'03', t:'The Table Club', s:'Concepto, identidad y escritura de marca', m:'Fundadora · Marca y textos', read:'p-table', readT:'Ver los textos' },
     js:    { n:'04', t:'Testigo', tEn:'Witness', s:'Jose & Stephanie', m:'Fotografía · Boda civil', video:'js-zapatos' },
     nat:   { n:'05', t:'Natalia', s:'Piel y luz', m:'Fotografía · Retrato íntimo', video:'nat-cama' },
     car:   { n:'06', t:'Carmen', s:'Ciclo de lavado', m:'Fotografía · Editorial' },
@@ -73,7 +73,6 @@ function prime(el) {
     ['table','table-01-mesa',1500,998,'Comidas de The Table Club en el baúl de un auto antiguo',58,18,0],
     ['table','table-02-olive-hour',1400,1120,'Platos de cerámica verde oliva',46,44,5],
     ['table','table-05-merch',1254,1254,'Gorra y calcetines de The Table Club en su empaque',60,14,5],
-    ['table','table-04-cena',1121,1403,'Un hombre prueba la comida de The Table Club en una mesa de noche frente al mar',74,10,5],
     ['js','js-03-camino',1066,1600,'Los dos caminan de espaldas, de la mano, entre los árboles',72,14,0],
     ['js','js-01-miradas',1066,1600,'Jose y Stephanie, de la mano en un bosque de pinos, se miran y sonríen',78,10,5],
     ['js','js-05-bosque',1046,1600,'La pareja de pie, pequeña, en medio de un camino rodeado de pinos altos',80,8,4],
@@ -125,7 +124,6 @@ function prime(el) {
     'Días lentos, compartidos.',
     'The Olive Hour',
     'Hallazgos de mercado. Hechos para compartir.',
-    'Siempre hay sitio para uno más.',
     '',
     '',
     '',
@@ -165,7 +163,7 @@ function prime(el) {
 const SL = [];
 const OFF = [[-5,-2],[4,2],[-2,3],[6,-1],[-6,1],[3,-3],[0,2],[-4,-1]];
 // foto de cada escena (posición en la lista PH): Bali = la luz entre las piedras, Guatemala = el volcán, The Table Club = la comida en el auto
-const HERO = { bali: 5, guate: 8, table: 19, js: 23, nat: 32, car: 42, hil: 43 };
+const HERO = { bali: 5, guate: 8, table: 19, js: 22, nat: 31, car: 41, hil: 42 };
 // encuadre de la portada cuando hay que recortarla (para no cortar la cara)
 const HPOS = { hil: '50% 22%' };
 // fotos que se muestran completas, sin el zoom del paralaje (el motivo toca el borde)
@@ -670,6 +668,8 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "table-k": "03 — Branding",
     "table-prose": "<p>A weekly meal brand. The writing starts from a simple gesture: making room for one more at the table.</p>",
     "t-r1": "Tagline",
+    "t-r0": "My work",
+    "t-v0": "Strategy, creative direction, visual identity, writing, digital presence and business development",
     "t-r2": "Homepage",
     "t-r3": "Product",
     "t-r4": "Checkout",
@@ -678,18 +678,13 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "t-v2": "Slow days, shared.",
     "t-v4": "Choose Six",
     "table-prose2": "<p>The Table Club celebrates the life that gathers around a table. Meals made with care, intimate gatherings, and objects that keep company with the small rituals of each day. It finds its inspiration in markets, in lived-in kitchens, in those long conversations after the meal when no one watches the clock. A way of giving time to the everyday, and letting a meal become something we carry within.</p>",
-    "table-k2": "Concept exercise · Travel publication",
-    "t-ed": "Editorial invitation",
-    "t-ed-v": "The journey also happens along the way.",
-    "t-em": "Email subject line",
-    "t-em-v": "I didn’t make it this far without getting distracted.",
     "ch-bali-m": "Photography and essay",
     "ch-bali-s": "Life, Walking By",
     "ch-bali-r": "Read the essay",
     "ch-guate-m": "Photography and essay",
     "ch-guate-s": "Shore of Fire",
     "ch-guate-r": "Read “Poetry of Places”",
-    "ch-table-m": "Copy and photography",
+    "ch-table-m": "Founder · Brand and writing",
     "ch-table-s": "Branding and brand writing",
     "ch-table-r": "See the writing",
     "ch-js-m": "Photography · Civil wedding",
@@ -727,7 +722,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "cap-18": "Inside, a little ceremony for an ordinary day.",
     "cap-19": "Slow days, shared.",
     "cap-21": "Market Finds. Made to Share.",
-    "cap-22": "There’s always room for one more.",
   };
   Object.keys(CH).forEach(k => { if (CH[k].tEn) { EN[`ch-${k}-t`] = TTL(CH[k].tEn); EN[`ch-${k}-tt`] = CH[k].tEn; } });
   /* descripciones de las fotos en inglés (lectores de pantalla) */
@@ -754,7 +748,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "table-01-mesa": "Table Club meals on the trunk of an old car",
     "table-02-olive-hour": "Olive green ceramic dishes",
     "table-05-merch": "Table Club cap and socks in their packaging",
-    "table-04-cena": "A man tastes a Table Club meal at a table by the sea at night",
     "js-03-camino": "The couple walk away, hand in hand, among the trees",
     "js-01-miradas": "Jose and Stephanie, hand in hand in a pine forest, look at each other and smile",
     "js-05-bosque": "The couple stand, small, in the middle of a path lined with tall pines",

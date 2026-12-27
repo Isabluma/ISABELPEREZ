@@ -29,7 +29,9 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - About Me wording is final unless Isabel asks for a revision
 - Preferred project label: "Selected Work" (not yet implemented; site says Obra / Work)
 - Bali: the surfer photo should hold balanced visual weight with the others
-- The Table Club: verify attribution with Isabel before changing roles or credits.
+- The Table Club is a REAL brand Isabel founded and built from the ground up (strategy, creative direction, visual
+  identity, storytelling, digital presence, business development). Both logos are correct. Images are a mix; exact credit
+  line pending her answer. The man-dining photo and the travel-publication exercise are out; 4 photos, 48 in total (2026-12-27).
   Brand lines are translated in ES ("Siempre hay sitio para uno más", "Días lentos, compartidos", "Elige seis");
   product names stay ("The Olive Hour", "The Table Club"). Description paragraph is Isabel's own text in ES,
   with a matching poetic EN version (2026-12-03).
@@ -50,17 +52,17 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   smaller, magnifies through `#gota-lupa` + SVG filter `#lupa` (browsers without it show clear water). Over links: small
   and clear, so they stay readable. Isabel loves the design, the magnifying effect and its fluidity at any scroll
   speed: keep all three (2026-12-27).
-- Natalia: the vertical near-duplicate (nat-02-sentada) is out; 4 photos, 49 in total. File kept in assets/img (2026-12-27).
+- Natalia: the vertical near-duplicate (nat-02-sentada) is out; 4 photos. File kept in assets/img (2026-12-27).
 - Phones: the menu stays visible while scrolling; project name and photo count show bottom left (2026-12-27).
 - Closing screen shows her email only, no invitation line: Isabel's choice (2026-12-27).
-- Spanish uses Spanish words: "Redacción creativa", "Boletines y correos", "Lema", "Asunto de correo", "Textos y
-  fotografía". Page title, photo descriptions and labels follow the language: add every new photo to `ALT_EN` in main.js.
+- Spanish uses Spanish words: "Redacción creativa", "Boletines y correos", "Lema", "Asunto de correo". Page title, photo descriptions and labels follow the language: add every new photo to `ALT_EN` in main.js.
 - Bali motorbike photo: it is a girl ("una niña") (2026-12-27).
 - Entrance: the two enter buttons are what stands out; "Mejor con auriculares" is white but small and quiet (2026-12-27).
 - "Mirar hasta sentir." stays in Spanish in BOTH languages on the intro and closing screens; English adds a small
   "Look until you feel." under it (`motto-tr`). The English About text keeps its translated line (2026-12-27).
 - Cover line stays "Redactora creativa & fotógrafa" / "Copywriter & photographer": Isabel chose it over
   "Fotografía y escritura" (2026-12-27).
+- Testigo, Natalia, Carmen stay without words: text belongs to deeper documentary/poetic projects (2026-12-27).
 - One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
 
 ## Every edit
