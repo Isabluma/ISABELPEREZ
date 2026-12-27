@@ -190,7 +190,7 @@ function essayFit(E, H, W) {
   E.el.classList.remove('flow');
   if (W >= 1000) for (const [n, max, min] of [[2, 22, 18], [3, 18, 15.5], [4, 15, 13.5]]) {
     for (let fs = max; fs >= min && !ok; fs -= .5) {
-      st.columnCount = n; st.fontSize = fs + 'px';
+      st.columnCount = n; st.fontSize = (fs * .95).toFixed(2) + 'px'; // Courier Prime es más ancha
       ok = p.offsetHeight <= H - top - bot && p.scrollWidth <= p.clientWidth + 1;
     }
     if (ok) break;
@@ -347,6 +347,7 @@ if (sNow && sNow.t === 'card') {
   });
   size(); tick();
   addEventListener('load', () => { size(); req(); });
+  if (document.fonts) document.fonts.load('16px "Courier Prime"').then(() => { size(); req(); }).catch(() => {});
 
   /* cursor */
   /* la gota: una lente de agua. Cada punto toma su color de la foto que hay debajo, desviado como lo desvía una gota real */

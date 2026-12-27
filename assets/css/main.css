@@ -7,6 +7,7 @@
 */
 :root{--bg:#efefed;--ink:#0e0e0e;--soft:#6f6f6b;--gut:clamp(14px,2vw,28px);
   --d:"Syne","Archivo",sans-serif;
+  --v:"Courier Prime","Courier New",monospace; /* la voz de Isabel: ensayos y frases de las fotos */
   --f:"Archivo","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.22,.8,.24,1)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 11px/1.4 var(--f);letter-spacing:.03em;text-transform:uppercase;
@@ -94,7 +95,7 @@ ul{padding:0;list-style:none}
 /* ---------- experiencia: la luz de cada proyecto ---------- */
 body{transition:background-color 1.4s ease}
 .endcard .thanks{color:var(--soft)}
-#v-p{text-transform:none;letter-spacing:0;font-size:14px;text-align:center;flex:1}
+#v-p{font-family:var(--v);text-transform:none;letter-spacing:0;font-size:14px;text-align:center;flex:1}
 @keyframes up{to{opacity:1;transform:none}}
 
 /* ---------- revelado: una foto a la vez, cada una entra como una cortina sobre la anterior ---------- */
@@ -110,7 +111,7 @@ body{transition:background-color 1.4s ease}
 .card figure:hover .ph{clip-path:inset(1.4%)}
 .card img{display:block;object-fit:cover;transform:translateY(var(--py,0px)) scale(calc(1.14 - (1 - var(--r,1)) * .1))}
 .cap{display:flex;justify-content:space-between;align-items:baseline;gap:20px;color:var(--soft);opacity:calc(1 - var(--u,0) * 4)}
-.cap .w{text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);text-align:right;clip-path:inset(0 calc(var(--r,1) * 100%) 0 0)}
+.cap .w{font-family:var(--v);line-height:1.35;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink);text-align:right;clip-path:inset(0 calc(var(--r,1) * 100%) 0 0)}
 .cap .n{font-variant-numeric:tabular-nums}
 .chap{background:var(--tint,#efefed);text-align:center}
 .chap-in{display:grid;gap:14px;justify-items:center;padding:0 24px}
@@ -182,7 +183,7 @@ body{transition:background-color 1.4s ease}
 .es-bg img{width:100%;height:100%;object-fit:cover}
 .es-bg::after{content:"";position:absolute;inset:0;background:rgb(8,8,8);opacity:var(--dk,0)}
 .es-t{position:absolute;inset:0;display:grid;align-items:center;padding:76px clamp(28px,5vw,96px) 84px;text-transform:none;letter-spacing:0;text-align:left}
-.es-p{font:400 16px/1.5 var(--f);column-gap:clamp(32px,4vw,72px);will-change:transform}
+.es-p{font:400 15.2px/1.5 var(--v);column-gap:clamp(32px,4vw,72px);will-change:transform}
 .es-p h2{font:700 clamp(36px,3.6vw,60px)/.95 var(--d);letter-spacing:-.03em;margin:0 0 .5em;text-wrap:balance}
 .es-p p{break-inside:avoid;text-wrap:pretty;margin:0 0 .85em}
 .es-p p:last-child{margin-bottom:0}
@@ -192,7 +193,7 @@ body{transition:background-color 1.4s ease}
 /* teléfono: una página continua sobre la foto; arriba y abajo se funde para no chocar con el menú */
 .flow .es-t{display:block;padding:max(90px,20vh) 26px 0;height:100%;overflow:hidden;
   -webkit-mask-image:linear-gradient(transparent 44px,#000 96px,#000 calc(100% - 110px),transparent calc(100% - 48px));mask-image:linear-gradient(transparent 44px,#000 96px,#000 calc(100% - 110px),transparent calc(100% - 48px))}
-.flow .es-p{max-width:34em;margin:0 auto;font-size:16px;line-height:1.55}
+.flow .es-p{max-width:34em;margin:0 auto;font-size:15.2px;line-height:1.5}
 @media (prefers-reduced-motion:reduce){.es-p>*,.reading .es-p>*{transition:none}}
 
 /* gota de agua: el cursor de toda la página (solo con ratón) */
@@ -218,6 +219,7 @@ body{transition:background-color 1.4s ease}
 .prose{text-transform:none;letter-spacing:0;font:400 16px/1.6 var(--f)}
 .prose p+p{margin-top:1em}
 .prose .s{font-weight:600}
+#p-bali .prose,#p-guate .prose{font:400 15.2px/1.5 var(--v)}
 .sheet .portrait{width:min(220px,55%);height:auto;margin-bottom:28px;filter:grayscale(1)}
 .sheet .rows li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #e4e4e1}
 .sheet .rows li span:last-child{text-transform:none;letter-spacing:0;font-size:13px;text-align:right}
