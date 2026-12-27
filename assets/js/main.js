@@ -156,6 +156,8 @@ const HERO = { bali: 'bali-03-rocas', guate: 'guate-07-volcan', table: 16, hil: 
 const HPOS = { hil: '50% 22%' };
 // fotos que se muestran completas, sin el zoom del paralaje (el motivo toca el borde)
 const NZ = new Set(['nat-04-sombra']);
+// fotos que van pequeñas, con mucho espacio alrededor: parte del tamaño normal
+const SMALL = { 'bali-08-roca': .46 };
 function interval() {
   const m = document.createElement('div'); m.className = 'slide ma';
   m.innerHTML = `<span class="ma-k" aria-hidden="true"></span>`;
@@ -241,7 +243,7 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
     const H = VH, W = VW, mob = W < 760;
     STEP = H * (mob ? .9 : 1.05);
     PH.forEach(ph => {
-      const maxH = H * (mob ? .56 : .62), maxW = W * (mob ? .82 : .5);
+      const z = SMALL[ph.src] || 1, maxH = H * (mob ? .56 : .62) * z, maxW = W * (mob ? .82 : .5) * z;
       let h = maxH, w = h * ph.w / ph.h;
       if (w > maxW) { w = maxW; h = w * ph.h / ph.w; }
       const img = $('img', ph.el); img.style.width = w + 'px'; img.style.height = h + 'px';
