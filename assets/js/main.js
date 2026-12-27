@@ -94,7 +94,7 @@ function prime(el) {
     ['car','car-06-banco',1600,2413,'Carmen sentada en un banco de madera, entre azulejos blancos y máquinas de monedas, mira de frente',78,10,5],
     ['car','car-07-giro',1600,2400,'En blanco y negro y en movimiento, Carmen gira la cabeza; el pelo le cubre los ojos y deja ver el tatuaje de su espalda',80,8,5],
   ].map(([p,f,w,h,alt,vh,y,gap], i) => ({ p, src:f, w, h, alt, vh, y, gap, i }));
-  /* tus palabras para cada foto (se ven al abrirla en grande) */
+  /* frases de las fotos: solo The Table Club. En Bali y Guatemala se mira en silencio y el ensayo va al final */
   const CAPS = [
     '',
     '',
@@ -853,8 +853,4 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
   try { savedLang = localStorage.getItem('ip-lang'); } catch (e) {}
   setLang(savedLang === 'en' || savedLang === 'es' ? savedLang : ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'));
 
-  /* PRUEBA: comparar títulos. No va a la página publicada */
-  const bar = document.createElement('div'); bar.className = 'letras';
-  bar.innerHTML = '<span>Títulos</span><button class="on">A</button><button>B</button>'; body.appendChild(bar);
-  $$('button', bar).forEach((b, k, all) => b.addEventListener('click', () => { document.documentElement.classList.toggle('todo', k === 1); all.forEach(x => x.classList.toggle('on', x === b)); size(); req(); }));
 })();

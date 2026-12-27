@@ -20,7 +20,7 @@ GitHub Isabluma/isabelperez → Vercel project "isabelperez" (team isabel-perez)
 
 ## Creative direction
 "Mirar hasta sentir." Intimate, poetic, sensory, minimal, editorial; photography and
-writing connected throughout. Generous space, distinctive type (Syne + Archivo, Courier Prime for her own words),
+writing connected throughout. Generous space, distinctive type (Syne + Courier Prime),
 subtle interactions. Must still make Isabel's skills clear to clients/employers.
 
 ## Approved decisions — do not change without asking
@@ -66,7 +66,7 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Order: Bali, Guatemala, The Table Club, Hilda, Testigo, Natalia, Carmen. Hilda stays, but never as the ending
   (Isabel, 2026-12-27). A portraits page can come later, once there are two or three studio series.
 - Bali: 6 photos (temple out; the light between the rocks is only the cover, not in the walk); 42 photos in total. The
-  dusk rock stays as a normal photo with "Quedarse mirando." (2026-12-27).
+  dusk rock stays as a normal photo (2026-12-27).
 - Photo selection for the rest (2026-12-27): Guatemala 9 (volcano only on the cover), The Table Club 4, Hilda 4 (hil-01 only
   on the cover, hil-06 out), Testigo 9, Natalia 4, Carmen 6 (car-02 out; car-07 is both cover and last photo on purpose:
   the cycle ends where it began). Removed files stay in assets/img.
@@ -77,8 +77,9 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   with a narrative essay. She rejected fragments beside the photos, and stanza by stanza (too slow, felt long).
   No voice-over: Isabel tried her recorded voice on Guatemala and rejected it. Do not propose it again (2026-12-27).
 - Step 25: photo sizes in Bali stay as they are; Isabel saw the small dusk rock and preferred it normal (2026-12-27).
-- Step 26: Isabel's voice has its own typeface, Courier Prime (`--v`): Bali and Guatemala essays, their panels, photo captions and the
-  viewer caption. Titles stay Syne, interface stays Archivo. Chosen by her over EB Garamond and Newsreader (2026-12-27).
+- Two typefaces only: Syne for her name and big titles, Courier Prime (`--f`) for everything else, essays included. Chosen by her
+  over an all-Courier page (2026-12-27). Archivo is gone.
+- No captions under the photos in Bali and Guatemala (they repeated the essay). The Table Club keeps its brand lines (2026-12-27).
 - One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
 - The 39-step checklist is the guide: name the step number each time, and tick it off when it closes (2026-12-27).
 - No dashes (—, –, -) as punctuation in her essays or visible texts: they read as AI to her. Use her own punctuation: period, comma,
