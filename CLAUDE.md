@@ -27,7 +27,9 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Rain video cover with rain audio; gate "Esta página se escucha / This page is meant to be heard."
 - Spanish + English everywhere; switch remembered (localStorage `ip-lang`). All visible text must follow the language.
 - About Me wording is final unless Isabel asks for a revision
-- Preferred project label: "Selected Work" (not yet implemented; site says Obra / Work)
+- Menu and index label: "Obra" / "Work", nothing longer. She dropped "Selected Work" (2026-12-27)
+- Guatemala cover subtitle matches its essay: "Poesía geográfica" / "Poetry of Places" ("Orilla de fuego" is out). Cover buttons: "Leer el
+  ensayo" (Bali, Guatemala), "Ver el proyecto" (The Table Club) (2026-12-27)
 - Bali: the surfer photo should hold balanced visual weight with the others
 - The Table Club is a REAL brand Isabel founded and built from the ground up (strategy, creative direction, visual
   identity, storytelling, digital presence, business development). Both logos are correct. Images: photography and
