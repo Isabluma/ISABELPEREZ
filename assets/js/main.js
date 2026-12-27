@@ -166,26 +166,35 @@ const intro = document.createElement('div'); intro.className = 'slide chap endca
 intro.innerHTML = `<div class="chap-in"><b lang="es">Mirar hasta sentir.</b><span class="motto-tr" data-i18n="motto-tr"></span><span class="sub" data-i18n="intro-sub">Fotografía y textos para marcas, editoriales y proyectos que quieren contar lo cotidiano con profundidad.</span></div>`;
 track.appendChild(intro); SL.push({ el: intro, p: null, t: 'intro' });
 let last = null;
-// el ensayo de Bali: la última foto crece hasta llenar la pantalla y el texto entero pasa encima, estrofa por estrofa
+// el ensayo de Bali: la última foto crece hasta llenar la pantalla y el ensayo entero aparece encima, en una sola página
 let ES = null;
 function essay(ph) {
   const el = document.createElement('div'); el.className = 'slide essay';
-  el.innerHTML = `<div class="es-bg"><img data-src="${IMG(ph.src, 1600)}" data-srcset="${SRCSET(ph.src)}" data-sizes="100vw" alt="" decoding="async"></div><div class="es-t"></div><button class="hov es-go" data-i18n="es-go">Seguir ↓</button>`;
+  el.innerHTML = `<div class="es-bg"><img data-src="${IMG(ph.src, 1600)}" data-srcset="${SRCSET(ph.src)}" data-sizes="100vw" alt="" decoding="async"></div><div class="es-t"><div class="es-p"></div></div>`;
   ph.el.classList.add('grows');
-  ES = { el, i: SL.length, from: ph, bg: $('.es-bg', el), im: $('.es-bg img', el), txt: $('.es-t', el), n: 0, j: -2, w: .5, x: 0 };
-  $('.es-go', el).addEventListener('click', () => scrollTo({ top: expo.offsetTop + posOf(ES.i + 2) * STEP, behavior: 'auto' }));
+  ES = { el, i: SL.length, from: ph, bg: $('.es-bg', el), im: $('.es-bg img', el), txt: $('.es-p', el), x: 0, flow: 0 };
   track.appendChild(el); SL.push({ el, p: ph.p, t: 'essay' });
 }
-// el texto sale del mismo ensayo del panel (una sola fuente, ES y EN); cada línea aparece por separado
+// el texto sale del mismo ensayo del panel (una sola fuente, ES y EN)
 function essayText() {
-  const own = $('#p-bali .prose'); ES.txt.innerHTML = '';
-  const h = document.createElement('h2'); h.className = 'es-s es-h'; h.textContent = $('#t-rb').textContent; ES.txt.appendChild(h);
-  $$('p', own).forEach(p => {
-    const q = document.createElement('p'); q.className = 'es-s' + (p.classList.contains('s') ? ' s' : '');
-    q.innerHTML = p.innerHTML.split(/<br\s*\/?>/).map((l, k) => `<span style="--l:${k}">${l}</span>`).join(' ');
-    ES.txt.appendChild(q);
-  });
-  ES.n = ES.txt.children.length; ES.j = -2;
+  ES.txt.innerHTML = `<h2>${$('#t-rb').innerHTML}</h2>` + $('#p-bali .prose').innerHTML;
+  [...ES.txt.children].forEach((p, i) => p.style.setProperty('--l', i));
+}
+// en pantallas anchas cabe entero, en columnas; si no cabe (teléfono), es una página que se lee deslizando
+function essayFit(H, W) {
+  const p = ES.txt, box = p.parentNode, st = p.style;
+  const top = 76, bot = 84; let ok = false;
+  ES.el.classList.remove('flow');
+  if (W >= 1000) for (const [n, max, min] of [[3, 18, 15.5], [4, 15, 13.5]]) {
+    for (let fs = max; fs >= min && !ok; fs -= .5) {
+      st.columnCount = n; st.fontSize = fs + 'px';
+      ok = p.offsetHeight <= H - top - bot && p.scrollWidth <= p.clientWidth + 1;
+    }
+    if (ok) break;
+  }
+  if (!ok) { st.columnCount = ''; st.fontSize = ''; ES.el.classList.add('flow'); }
+  ES.flow = ok ? 0 : Math.max(0, p.offsetHeight - (H - 90 - H * .2));
+  ES.x = ok ? .45 : ES.flow / STEP + .15;
 }
 // el ensayo ocupa varias pantallas de scroll: de posición de scroll a diapositiva, y al revés
 const slideAt = q => !ES || q <= ES.i ? q : q < ES.i + ES.x ? ES.i : q - ES.x;
@@ -231,7 +240,7 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
       const img = $('img', ph.el); img.style.width = w + 'px'; img.style.height = h + 'px';
       $('figure', ph.el).style.width = w + 'px';
     });
-    ES.w = mob ? .7 : .5; ES.x = ES.n * ES.w;
+    essayFit(H, W);
     expo.style.height = (posOf(SL.length - 1) * STEP + H) + 'px';
   }
 
@@ -305,9 +314,9 @@ if (sNow && sNow.t === 'card') {
     curSlide = now;
     if (kk !== target) req();
   }
-  // la foto crece desde su sitio exacto; después, cada tramo de scroll enciende una estrofa
+  // la foto crece desde su sitio exacto; después aparece el ensayo
   function essayTick(t, k, on) {
-    if (t <= 0 || k >= ES.i + 1) { if (ES.j !== -2) { ES.j = -2; mark(-1); } return; }
+    if (t <= 0 || k >= ES.i + 1) { ES.el.classList.remove('reading'); return; }
     const g = RM ? 1 : t * t * (3 - 2 * t);
     if (g < 1) {
       const b = $('.ph', ES.from.el).getBoundingClientRect(), o = track.getBoundingClientRect();
@@ -316,11 +325,10 @@ if (sNow && sNow.t === 'card') {
     const B = ES.box, q = Math.min(1, Math.max(0, (kk - ES.i) / ES.x));
     ES.bg.style.cssText = `left:${B[0].toFixed(1)}px;top:${B[1].toFixed(1)}px;width:${(B[2] - B[0]).toFixed(1)}px;height:${(B[3] - B[1]).toFixed(1)}px`;
     ES.im.style.transform = `scale(${(1.04 + (RM ? 0 : q * .12)).toFixed(4)})`;
-    ES.dark = g * .58; ES.el.style.setProperty('--dk', ES.dark.toFixed(3));
-    const j = t < .97 && !RM ? -1 : Math.min(ES.n - 1, Math.floor(q * ES.n));
-    if (j !== ES.j) { ES.j = j; mark(j); }
+    ES.dark = g * .66; ES.el.style.setProperty('--dk', ES.dark.toFixed(3));
+    ES.el.classList.toggle('reading', t > .9 || RM);
+    ES.txt.style.transform = ES.flow ? `translateY(${(-Math.min(ES.flow, q * ES.x * STEP)).toFixed(1)}px)` : '';
   }
-  function mark(j) { [...ES.txt.children].forEach((p, i) => { p.classList.toggle('on', i === j); p.setAttribute('aria-hidden', String(i !== j)); }); ES.el.classList.toggle('reading', j >= 0); }
   let curSlide = 0, lastN = 0, lastP = null;
   addEventListener('scroll', req, { passive: true });
   addEventListener('touchend', () => { SL.forEach(s => { if (s.t !== 'card' && s.el.style.visibility === 'visible') syncVideo(s.el, true); }); }, { passive: true });
@@ -538,9 +546,11 @@ addEventListener('keydown', e => {
   e.preventDefault();
   const d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
   const i = scrollY < expo.offsetTop - 2 ? (d > 0 ? 0 : -1) : Math.max(0, Math.min(SL.length - 1, curSlide + d));
-  // dentro del ensayo, de estrofa en estrofa
-  const j = curSlide === ES.i && scrollY >= expo.offsetTop ? ES.j + d : -1;
-  if (j >= 0 && j < ES.n) { scrollTo({ top: expo.offsetTop + (ES.i + (j + .5) * ES.w) * STEP, behavior: RM ? 'auto' : 'smooth' }); return; }
+  // en el teléfono (o si no cabe), las flechas avanzan por el texto antes de seguir
+  if (ES.flow && curSlide === ES.i && scrollY >= expo.offsetTop) {
+    const q = (scrollY - expo.offsetTop) / STEP - ES.i, n = Math.max(0, Math.min(ES.x, q + d * .7));
+    if (Math.abs(n - q) > .05) { scrollTo({ top: expo.offsetTop + (ES.i + n) * STEP, behavior: RM ? 'auto' : 'smooth' }); return; }
+  }
   if (i < 0) { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
   scrollTo({ top: expo.offsetTop + posOf(i) * STEP, behavior: RM ? 'auto' : 'smooth' });
 });
@@ -738,7 +748,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "ch-hil-m": "Photography · Studio portrait",
     "ch-hil-s": "A study in grey",
     "motto-tr": "Look until you feel.",
-    "es-go": "Continue ↓",
     "intro-sub": "Photography and writing for brands, publications and projects that want to tell everyday life in depth.",
     "end-thanks": "Thank you for looking slowly.",
     "end-svc": "Services",
@@ -835,7 +844,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
       if (v !== undefined && el.innerHTML !== v) el.innerHTML = v;
     });
     $$('[data-al-en]').forEach(el => { if (!el.dataset.alEs) el.dataset.alEs = el.getAttribute('aria-label'); el.setAttribute('aria-label', l === 'en' ? el.dataset.alEn : el.dataset.alEs); });
-    essayText(); req();
+    essayText(); size(); req();
     document.title = TITLE[l];
     META_EN.forEach(m => m.el.setAttribute(m.a, m[l]));
     PH.forEach(ph => { $('img', ph.el).alt = altOf(ph); });
