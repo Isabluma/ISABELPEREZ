@@ -65,8 +65,11 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Testigo, Natalia, Carmen stay without words: text belongs to deeper documentary/poetic projects (2026-12-27).
 - Order: Bali, Guatemala, The Table Club, Hilda, Testigo, Natalia, Carmen. Hilda stays, but never as the ending
   (Isabel, 2026-12-27). A portraits page can come later, once there are two or three studio series.
-- Bali: 6 photos (temple out; the light between the rocks is only the cover, not in the walk); 46 photos in total. The
+- Bali: 6 photos (temple out; the light between the rocks is only the cover, not in the walk); 42 photos in total. The
   dusk rock stays as a normal photo with "Quedarse mirando." (2026-12-27).
+- Photo selection for the rest (2026-12-27): Guatemala 9 (volcano only on the cover), The Table Club 4, Hilda 4 (hil-01 only
+  on the cover, hil-06 out), Testigo 9, Natalia 4, Carmen 6 (car-02 out; car-07 is both cover and last photo on purpose:
+  the cycle ends where it began). Removed files stay in assets/img.
 - The girls in Bali (motorbike) and Guatemala stay as documentary work without family permission: never use them in ads,
   products or as the sharing image (2026-12-27).
 - `cap-N` keys in EN follow the photo position in PH: renumber them when photos are added or removed.

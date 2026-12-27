@@ -57,7 +57,6 @@ function prime(el) {
     ['bali','bali-07-surfista',1124,1500,'Un surfista sale del agua entre grandes rocas',70,16,8],
     ['bali','bali-08-roca',1125,1500,'Una roca con una bandera bajo el cielo del anochecer',40,46,3],
     ['bali','bali-05-movimiento',1125,1500,'Una calle de Bali difuminada por el movimiento al anochecer',82,8,6],
-    ['guate','guate-07-volcan',1565,1037,'Un volcán sobre el lago de Atitlán, entre ramas',60,16,5],
     ['guate','guate-06-atitlan',1125,1500,'Una lancha y un helicóptero sobre el lago de Atitlán',74,14,6],
     ['guate','guate-09-bandera',954,1440,'La bandera de Guatemala en un poste de madera frente al cielo',64,20,6],
     ['guate','guate-08-saludo',1037,1565,'Un hombre con sombrero saluda sonriendo en una calle pintada de colores',76,10,4],
@@ -71,12 +70,10 @@ function prime(el) {
     ['table','table-01-mesa',1500,998,'Comidas de The Table Club en el baúl de un auto antiguo',58,18,0],
     ['table','table-02-olive-hour',1400,1120,'Platos de cerámica verde oliva',46,44,5],
     ['table','table-05-merch',1254,1254,'Gorra y calcetines de The Table Club en su empaque',60,14,5],
-    ['hil','hil-01-suelo',1435,2000,'Hilda apoyada en el suelo del estudio, con top blanco y pantalón de cuero, mira de frente',76,10,0],
-    ['hil','hil-02-pared',1557,2000,'Hilda de perfil contra una pared clara, con una mano alzada y la otra en el bolsillo, mira a cámara',78,8,5],
+    ['hil','hil-02-pared',1557,2000,'Hilda de perfil contra una pared clara, con una mano alzada y la otra en el bolsillo, mira a cámara',78,8,0],
     ['hil','hil-03-chaleco',1471,2000,'Hilda sentada en el suelo con chaleco negro y vaqueros, la mano en la barbilla',76,10,5],
     ['hil','hil-04-tumbada',1600,1104,'Hilda tumbada de lado sobre el suelo del estudio, la cabeza apoyada en la mano',54,24,5],
     ['hil','hil-05-mirada',1600,1197,'Hilda recostada en el suelo, sujetando su top blanco, mira por encima del hombro',56,22,5],
-    ['hil','hil-06-perfil',1435,2000,'Hilda de perfil, con el pelo largo cayendo por la espalda, mira a cámara',80,8,5],
     ['js','js-03-camino',1066,1600,'Los dos caminan de espaldas, de la mano, entre los árboles',72,14,0],
     ['js','js-01-miradas',1066,1600,'Jose y Stephanie, de la mano en un bosque de pinos, se miran y sonríen',78,10,5],
     ['js','js-05-bosque',1046,1600,'La pareja de pie, pequeña, en medio de un camino rodeado de pinos altos',80,8,4],
@@ -91,7 +88,6 @@ function prime(el) {
     ['nat','nat-04-sombra',559,1016,'Silueta a contraluz del perfil de Natalia, con la barbilla alzada y el mar al fondo',76,10,4],
     ['nat','nat-05-jersey',1600,2462,'En blanco y negro, una mujer se quita un jersey de punto que le cubre la cara',80,8,5],
     ['car','car-01-lavadora',1600,2258,'Carmen, de espaldas con un tatuaje de alas, mete la mano en una lavadora y mira a cámara por encima del hombro',76,10,0],
-    ['car','car-02-noticias',1600,2281,'Carmen lee The Miami Times con una mano en el pelo, junto a una fila de secadoras',76,10,5],
     ['car','car-03-espera',1600,2219,'Carmen, con chaleco oscuro y un ojo turco al cuello, sentada con una percha en la mano, mira hacia un lado',74,12,5],
     ['car','car-04-ropa',1600,1238,'En película, Carmen sostiene ropa vaquera y una camisa de cuadros bajo un tubo de luz',56,22,5],
     ['car','car-05-cambio',1600,2307,'Carmen lee el periódico apoyada en la pared, frente a una máquina de cambio con un gran signo de dólar',76,10,4],
@@ -106,7 +102,6 @@ function prime(el) {
     'Una forma más desnuda de estar viva.',
     'Quedarse mirando.',
     'Incluso el caos tiene pulso.',
-    'De pronto una montaña te recuerda tu pequeñez.',
     'Es permitir que el mundo se mueva dentro de uno.',
     'Algo mucho más grande que sí misma.',
     'La alegría, la esperanza, el cansancio, el amor.',
@@ -143,9 +138,6 @@ function prime(el) {
     '',
     '',
     '',
-    '',
-    '',
-    '',
   ];
 
   const track = $('#track');
@@ -159,7 +151,7 @@ function prime(el) {
 const SL = [];
 const OFF = [[-5,-2],[4,2],[-2,3],[6,-1],[-6,1],[3,-3],[0,2],[-4,-1]];
 // foto de cada escena (posición en la lista PH, o nombre del archivo si solo sale en la portada): Bali = la luz entre las piedras, Guatemala = el volcán, The Table Club = la comida en el auto
-const HERO = { bali: 'bali-03-rocas', guate: 6, table: 17, hil: 20, js: 26, nat: 35, car: 45 };
+const HERO = { bali: 'bali-03-rocas', guate: 'guate-07-volcan', table: 16, hil: 'hil-01-suelo', js: 23, nat: 32, car: 41 };
 // encuadre de la portada cuando hay que recortarla (para no cortar la cara)
 const HPOS = { hil: '50% 22%' };
 // fotos que se muestran completas, sin el zoom del paralaje (el motivo toca el borde)
@@ -705,19 +697,18 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "cap-3": "To be alive in a barer way.",
     "cap-4": "To stay, and look.",
     "cap-5": "Even chaos has a pulse.",
-    "cap-6": "Suddenly a mountain reminds you how small you are.",
-    "cap-7": "To let the world move through you.",
-    "cap-8": "Something far larger than itself.",
-    "cap-9": "Joy, hope, weariness, love.",
-    "cap-10": "I love getting lost in places I’ve never called home.",
-    "cap-11": "An ancient language makes the past audible.",
-    "cap-12": "A stranger’s face hands you back something you thought was yours.",
-    "cap-13": "Coming close enough to other lives.",
-    "cap-14": "None of them is truly foreign.",
-    "cap-15": "The farther I go, the more the world feels like home.",
-    "cap-16": "Inside, a little ceremony for an ordinary day.",
-    "cap-17": "Slow days, shared.",
-    "cap-19": "Market Finds. Made to Share.",
+    "cap-6": "To let the world move through you.",
+    "cap-7": "Something far larger than itself.",
+    "cap-8": "Joy, hope, weariness, love.",
+    "cap-9": "I love getting lost in places I’ve never called home.",
+    "cap-10": "An ancient language makes the past audible.",
+    "cap-11": "A stranger’s face hands you back something you thought was yours.",
+    "cap-12": "Coming close enough to other lives.",
+    "cap-13": "None of them is truly foreign.",
+    "cap-14": "The farther I go, the more the world feels like home.",
+    "cap-15": "Inside, a little ceremony for an ordinary day.",
+    "cap-16": "Slow days, shared.",
+    "cap-18": "Market Finds. Made to Share.",
   };
   Object.keys(CH).forEach(k => { if (CH[k].tEn) { EN[`ch-${k}-t`] = TTL(CH[k].tEn); EN[`ch-${k}-tt`] = CH[k].tEn; } });
   /* descripciones de las fotos en inglés (lectores de pantalla) */
@@ -728,7 +719,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "bali-07-surfista": "A surfer walks out of the water between large rocks",
     "bali-08-roca": "A rock with a flag under a dusk sky",
     "bali-05-movimiento": "A Bali street blurred by movement at nightfall",
-    "guate-07-volcan": "A volcano over Lake Atitlán, framed by branches",
     "guate-06-atitlan": "A boat and a helicopter over Lake Atitlán",
     "guate-09-bandera": "The Guatemalan flag on a wooden pole against the sky",
     "guate-08-saludo": "A man in a hat waves, smiling, on a brightly painted street",
@@ -756,18 +746,15 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "nat-04-sombra": "Backlit silhouette of Natalia’s profile, chin raised, the sea behind her",
     "nat-05-jersey": "In black and white, a woman pulls off a knitted sweater that covers her face",
     "car-01-lavadora": "Carmen, her back to us with a wing tattoo, reaches into a washing machine and looks at the camera over her shoulder",
-    "car-02-noticias": "Carmen reads The Miami Times, one hand in her hair, beside a row of dryers",
     "car-03-espera": "Carmen, in a dark vest and an evil eye necklace, sits holding a hanger and looks to one side",
     "car-04-ropa": "On film, Carmen holds denim and a plaid shirt under a fluorescent tube",
     "car-05-cambio": "Carmen reads the newspaper against a wall, beside a change machine with a large dollar sign",
     "car-06-banco": "Carmen sits on a wooden bench among white tiles and coin machines, facing the camera",
     "car-07-giro": "In black and white and in motion, Carmen turns her head; hair covers her eyes and the tattoo on her back shows",
-    "hil-01-suelo": "Hilda leans on the studio floor in a white top and leather trousers, facing the camera",
     "hil-02-pared": "Hilda in profile against a pale wall, one hand raised and the other in her pocket, looks at the camera",
     "hil-03-chaleco": "Hilda sits on the floor in a black vest and jeans, hand on her chin",
     "hil-04-tumbada": "Hilda lies on her side on the studio floor, head resting on her hand",
     "hil-05-mirada": "Hilda reclines on the floor, holding her white top, and looks at the camera",
-    "hil-06-perfil": "Hilda in profile, long hair falling down her back, looks at the camera",
   };
   const altOf = ph => (LANG === 'en' && ALT_EN[ph.src]) || ph.alt;
   // título, descripción y etiquetas para lectores de pantalla: [selector, atributo, inglés]
