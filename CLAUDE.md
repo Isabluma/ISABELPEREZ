@@ -44,6 +44,12 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   contar lo cotidiano con profundidad." (EN: "Look until you feel." + "Photography and writing for
   brands, publications and projects that want to tell everyday life in depth.") (2026-12-08).
 
+- Project covers: fixed interface text turns white over the dark photo (`on-scene`) (2026-12-27).
+- Cursor over photos is a water drop, not a "Ver" circle: a lens drawn on canvas (`#gota`, `gota*` in main.js) that
+  magnifies and refracts exactly what is under it, also mid-transition. Isabel loves the design, the magnifying effect
+  and that it is fluid at any scroll speed: keep all three (2026-12-27).
+- One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
+
 ## Every edit
 - Focused change; preserve unrelated content
 - Check ES and EN, desktop (~1440px) and mobile (~390px)
