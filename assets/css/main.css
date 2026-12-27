@@ -174,7 +174,7 @@ body{transition:background-color 1.4s ease}
 @media (max-width:760px){.card figure{--om:.35}.cap{flex-direction:column;gap:4px}.cap .w{text-align:left}}
 @media (hover:none){.card figure{cursor:pointer}}
 
-/* ---------- el ensayo de Bali: la última foto se abre y el texto pasa encima ---------- */
+/* ---------- los ensayos de Bali y Guatemala: la última foto se abre y el texto aparece encima ---------- */
 .slide.grows{transform:none;opacity:1}
 .slide.grows .ph{filter:none}
 .slide.essay{clip-path:none;color:#fff}

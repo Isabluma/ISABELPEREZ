@@ -71,9 +71,10 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   on the cover, hil-06 out), Testigo 9, Natalia 4, Carmen 6 (car-02 out; car-07 is both cover and last photo on purpose:
   the cycle ends where it began). Removed files stay in assets/img.
 - No place/year line on projects, and the blank pauses between projects stay empty: Isabel's choice (2026-12-27).
-- Bali essay on screen (branch `bali-ensayo`, waiting for Isabel's approval): the last Bali photo grows to fill the screen and the WHOLE
-  essay appears over it as ONE page: columns on wide screens (`essayFit`), one continuous scrolling page on phones. Text is read
-  from the panel (one source). She rejected fragments beside the photos, and stanza by stanza (too slow, felt long).
+- Bali and Guatemala essays on screen (branch `bali-ensayo`, waiting for Isabel's approval): the last photo of each project grows
+  to fill the screen and the WHOLE essay appears over it as ONE page (`ESSAY`, `ESS`, `essay*` in main.js): columns on wide screens
+  (`essayFit`), one continuous scrolling page on phones. Text is read from the panels (one source). They are the only two projects
+  with a narrative essay. She rejected fragments beside the photos, and stanza by stanza (too slow, felt long).
   Her recorded voice may come later (2026-12-27).
 - The girls in Bali (motorbike) and Guatemala stay as documentary work without family permission: never use them in ads,
   products or as the sharing image (2026-12-27).

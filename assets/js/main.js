@@ -166,42 +166,49 @@ const intro = document.createElement('div'); intro.className = 'slide chap endca
 intro.innerHTML = `<div class="chap-in"><b lang="es">Mirar hasta sentir.</b><span class="motto-tr" data-i18n="motto-tr"></span><span class="sub" data-i18n="intro-sub">Fotografía y textos para marcas, editoriales y proyectos que quieren contar lo cotidiano con profundidad.</span></div>`;
 track.appendChild(intro); SL.push({ el: intro, p: null, t: 'intro' });
 let last = null;
-// el ensayo de Bali: la última foto crece hasta llenar la pantalla y el ensayo entero aparece encima, en una sola página
-let ES = null;
+// los ensayos (Bali y Guatemala): la última foto crece hasta llenar la pantalla y el ensayo entero aparece encima, en una sola página
+const ESSAY = { bali: ['#p-bali', '#t-rb'], guate: ['#p-guate', '#t-rg'] }, ESS = [];
 function essay(ph) {
   const el = document.createElement('div'); el.className = 'slide essay';
   el.innerHTML = `<div class="es-bg"><img data-src="${IMG(ph.src, 1600)}" data-srcset="${SRCSET(ph.src)}" data-sizes="100vw" alt="" decoding="async"></div><div class="es-t"><div class="es-p"></div></div>`;
   ph.el.classList.add('grows');
-  ES = { el, i: SL.length, from: ph, bg: $('.es-bg', el), im: $('.es-bg img', el), txt: $('.es-p', el), x: 0, flow: 0 };
-  track.appendChild(el); SL.push({ el, p: ph.p, t: 'essay' });
+  const E = { el, key: ph.p, i: SL.length, from: ph, bg: $('.es-bg', el), im: $('.es-bg img', el), txt: $('.es-p', el), x: 0, flow: 0 }; ESS.push(E);
+  track.appendChild(el); SL.push({ el, p: ph.p, t: 'essay', es: E });
 }
 // el texto sale del mismo ensayo del panel (una sola fuente, ES y EN)
 function essayText() {
-  ES.txt.innerHTML = `<h2>${$('#t-rb').innerHTML}</h2>` + $('#p-bali .prose').innerHTML;
-  [...ES.txt.children].forEach((p, i) => p.style.setProperty('--l', i));
+  ESS.forEach(E => {
+    const [panel, title] = ESSAY[E.key];
+    E.txt.innerHTML = `<h2>${$(title).innerHTML}</h2>` + $(panel + ' .prose').innerHTML;
+    [...E.txt.children].forEach((p, i) => p.style.setProperty('--l', i));
+  });
 }
 // en pantallas anchas cabe entero, en columnas; si no cabe (teléfono), es una página que se lee deslizando
-function essayFit(H, W) {
-  const p = ES.txt, box = p.parentNode, st = p.style;
+function essayFit(E, H, W) {
+  const p = E.txt, box = p.parentNode, st = p.style;
   const top = 76, bot = 84; let ok = false;
-  ES.el.classList.remove('flow');
-  if (W >= 1000) for (const [n, max, min] of [[3, 18, 15.5], [4, 15, 13.5]]) {
+  E.el.classList.remove('flow');
+  if (W >= 1000) for (const [n, max, min] of [[2, 22, 18], [3, 18, 15.5], [4, 15, 13.5]]) {
     for (let fs = max; fs >= min && !ok; fs -= .5) {
       st.columnCount = n; st.fontSize = fs + 'px';
       ok = p.offsetHeight <= H - top - bot && p.scrollWidth <= p.clientWidth + 1;
     }
     if (ok) break;
   }
-  if (!ok) { st.columnCount = ''; st.fontSize = ''; ES.el.classList.add('flow'); }
-  ES.flow = ok ? 0 : Math.max(0, p.offsetHeight - (H - 90 - H * .2));
-  ES.x = ok ? .45 : ES.flow / STEP + .15;
+  if (!ok) { st.columnCount = ''; st.fontSize = ''; E.el.classList.add('flow'); }
+  E.flow = ok ? 0 : Math.max(0, p.offsetHeight - (H - 90 - H * .2));
+  E.x = ok ? .45 : E.flow / STEP + .15;
 }
 // el ensayo ocupa varias pantallas de scroll: de posición de scroll a diapositiva, y al revés
-const slideAt = q => !ES || q <= ES.i ? q : q < ES.i + ES.x ? ES.i : q - ES.x;
-const posOf = i => ES && i > ES.i ? i + ES.x : i;
+function slideAt(q) {
+  let k = q;
+  for (const E of ESS) { if (k <= E.i) break; if (k < E.i + E.x) return E.i; k -= E.x; }
+  return k;
+}
+const posOf = i => ESS.reduce((q, E) => q + (i > E.i ? E.x : 0), i);
 PH.forEach(ph => {
   if (ph.p !== last) {
-    if (last === 'bali') essay(PH[ph.i - 1]);
+    if (ESSAY[last]) essay(PH[ph.i - 1]);
     if (last) interval();
     last = ph.p; const c = CH[ph.p];
     const hero = typeof HERO[ph.p] === 'string' ? { src: HERO[ph.p] } : PH[HERO[ph.p]] || ph;
@@ -240,7 +247,7 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
       const img = $('img', ph.el); img.style.width = w + 'px'; img.style.height = h + 'px';
       $('figure', ph.el).style.width = w + 'px';
     });
-    essayFit(H, W);
+    ESS.forEach(E => essayFit(E, H, W));
     expo.style.height = (posOf(SL.length - 1) * STEP + H) + 'px';
   }
 
@@ -271,7 +278,7 @@ track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
       const e = RM ? (t > .5 ? 1 : 0) : s.t === 'essay' ? t : easeOut(t);
       const r1 = 1 - e, u1 = RM ? (u > .5 ? 1 : 0) : u, still = s.r === r1 && s.u === u1;
       s.r = r1; s.u = u1;
-      if (s.t === 'essay') essayTick(t, k, i === now);
+      if (s.t === 'essay') essayTick(s.es, t, k);
       if (still && (r1 === 1 || u1 === 1) && i !== now && i !== s.wasNow) return; // fuera de pantalla y sin cambios
       s.el.style.setProperty('--r', (1 - e).toFixed(4));
       s.el.style.setProperty('--u', (RM ? (u > .5 ? 1 : 0) : u).toFixed(4));
@@ -310,24 +317,24 @@ if (sNow && sNow.t === 'card') {
     // la lluvia acompaña: fuerte en la portada, más suave entre las fotos
     if (!reel.muted && !fading) { try { reel.volume = viewer.classList.contains('open') ? RAIN * .3 : RAIN * (1 - c * .55); } catch (e) {} }
     // sobre la foto oscura de cada portada de proyecto, los textos fijos pasan a blanco
-    body.classList.toggle('on-scene', (SL[now].t === 'chap' || SL[now].t === 'essay' && k > ES.i - .12) && scrollY > top - H * .45);
+    body.classList.toggle('on-scene', (SL[now].t === 'chap' || SL[now].t === 'essay' && k > now - .12) && scrollY > top - H * .45);
     curSlide = now;
     if (kk !== target) req();
   }
   // la foto crece desde su sitio exacto; después aparece el ensayo
-  function essayTick(t, k, on) {
-    if (t <= 0 || k >= ES.i + 1) { ES.el.classList.remove('reading'); return; }
+  function essayTick(E, t, k) {
+    if (t <= 0 || k >= E.i + 1) { E.el.classList.remove('reading'); return; }
     const g = RM ? 1 : t * t * (3 - 2 * t);
     if (g < 1) {
-      const b = $('.ph', ES.from.el).getBoundingClientRect(), o = track.getBoundingClientRect();
-      ES.box = [b.left * (1 - g), (b.top - o.top) * (1 - g), b.right + (VW - b.right) * g, b.bottom - o.top + (VH - b.bottom + o.top) * g];
-    } else ES.box = [0, 0, VW, VH];
-    const B = ES.box, q = Math.min(1, Math.max(0, (kk - ES.i) / ES.x));
-    ES.bg.style.cssText = `left:${B[0].toFixed(1)}px;top:${B[1].toFixed(1)}px;width:${(B[2] - B[0]).toFixed(1)}px;height:${(B[3] - B[1]).toFixed(1)}px`;
-    ES.im.style.transform = `scale(${(1.04 + (RM ? 0 : q * .12)).toFixed(4)})`;
-    ES.dark = g * .66; ES.el.style.setProperty('--dk', ES.dark.toFixed(3));
-    ES.el.classList.toggle('reading', t > .9 || RM);
-    ES.txt.style.transform = ES.flow ? `translateY(${(-Math.min(ES.flow, q * ES.x * STEP)).toFixed(1)}px)` : '';
+      const b = $('.ph', E.from.el).getBoundingClientRect(), o = track.getBoundingClientRect();
+      E.box = [b.left * (1 - g), (b.top - o.top) * (1 - g), b.right + (VW - b.right) * g, b.bottom - o.top + (VH - b.bottom + o.top) * g];
+    } else E.box = [0, 0, VW, VH];
+    const B = E.box, q = Math.min(1, Math.max(0, (kk - posOf(E.i)) / E.x));
+    E.bg.style.cssText = `left:${B[0].toFixed(1)}px;top:${B[1].toFixed(1)}px;width:${(B[2] - B[0]).toFixed(1)}px;height:${(B[3] - B[1]).toFixed(1)}px`;
+    E.im.style.transform = `scale(${(1.04 + (RM ? 0 : q * .12)).toFixed(4)})`;
+    E.dark = g * (E.key === 'guate' ? .48 : .66); E.el.style.setProperty('--dk', E.dark.toFixed(3));
+    E.el.classList.toggle('reading', t > .9 || RM);
+    E.txt.style.transform = E.flow ? `translateY(${(-Math.min(E.flow, q * E.x * STEP)).toFixed(1)}px)` : '';
   }
   let curSlide = 0, lastN = 0, lastP = null;
   addEventListener('scroll', req, { passive: true });
@@ -380,7 +387,7 @@ if (sNow && sNow.t === 'card') {
   // zona visible de una pantalla mientras entra (cortina, barrido u obturador)
   function gotaClip(s) {
     const r = s.r, l = s.el.classList;
-    if (s.t === 'essay') return ES.box || [0, VH, 0, VH];
+    if (s.t === 'essay') return s.es.box || [0, VH, 0, VH];
     if (l.contains('rv-l')) return [r * VW, 0, VW, VH];
     if (l.contains('rv-c')) return [r * .5 * VW, r * .5 * VH, VW - r * .5 * VW, VH - r * .5 * VH];
     return [0, r * VH, VW, VH];
@@ -482,9 +489,9 @@ if (sNow && sNow.t === 'card') {
         if (cv) gs.drawImage(cv, r.left, r.top, r.width, r.height); else { gs.fillStyle = '#dcdcd9'; gs.fillRect(b.left, b.top, b.width, b.height); }
         if (s.u > 0) { gs.fillStyle = `rgba(0,0,0,${s.u * .45})`; gs.fillRect(b.left, b.top, b.width, b.height); }
       } else if (s.t === 'essay') {
-        const cv = gotaCopy($('img', ES.from.el), GD), W = k[2] - k[0], Hh = k[3] - k[1];
+        const cv = gotaCopy($('img', s.es.from.el), GD), W = k[2] - k[0], Hh = k[3] - k[1];
         if (cv) { const z = Math.max(W / cv.width, Hh / cv.height), w2 = cv.width * z, h2 = cv.height * z; gs.drawImage(cv, k[0] + (W - w2) / 2, k[1] + (Hh - h2) / 2, w2, h2); }
-        gs.fillStyle = `rgba(8,8,8,${ES.dark})`; gs.fillRect(k[0], k[1], W, Hh);
+        gs.fillStyle = `rgba(8,8,8,${s.es.dark})`; gs.fillRect(k[0], k[1], W, Hh);
       } else {
         const sc = s.t === 'chap'; gs.fillStyle = sc ? '#0d0d0c' : getComputedStyle(body).backgroundColor; gs.fillRect(0, 0, VW, VH);
         const im = sc && $('.hero img', s.el), cv = im && gotaCopy(im, 1);
@@ -547,9 +554,10 @@ addEventListener('keydown', e => {
   const d = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
   const i = scrollY < expo.offsetTop - 2 ? (d > 0 ? 0 : -1) : Math.max(0, Math.min(SL.length - 1, curSlide + d));
   // en el teléfono (o si no cabe), las flechas avanzan por el texto antes de seguir
-  if (ES.flow && curSlide === ES.i && scrollY >= expo.offsetTop) {
-    const q = (scrollY - expo.offsetTop) / STEP - ES.i, n = Math.max(0, Math.min(ES.x, q + d * .7));
-    if (Math.abs(n - q) > .05) { scrollTo({ top: expo.offsetTop + (ES.i + n) * STEP, behavior: RM ? 'auto' : 'smooth' }); return; }
+  const E = SL[curSlide].es;
+  if (E && E.flow && scrollY >= expo.offsetTop) {
+    const q = (scrollY - expo.offsetTop) / STEP - posOf(E.i), n = Math.max(0, Math.min(E.x, q + d * .7));
+    if (Math.abs(n - q) > .05) { scrollTo({ top: expo.offsetTop + (posOf(E.i) + n) * STEP, behavior: RM ? 'auto' : 'smooth' }); return; }
   }
   if (i < 0) { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
   scrollTo({ top: expo.offsetTop + posOf(i) * STEP, behavior: RM ? 'auto' : 'smooth' });
