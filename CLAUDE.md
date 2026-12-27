@@ -41,7 +41,7 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Positioning: Isabel doesn't box herself into one photography niche; the site sells a way of
   seeing, not a subject. First slide after the cover (before Bali) is a text-only intro:
   "Mirar hasta sentir." + "Fotografía y textos para marcas, editoriales y proyectos que quieren
-  contar lo cotidiano con profundidad." (EN: "Look until you feel." + "Photography and writing for
+  contar lo cotidiano con profundidad." (EN: same Spanish phrase + small translation + "Photography and writing for
   brands, publications and projects that want to tell everyday life in depth.") (2026-12-08).
 
 - Project covers: fixed interface text turns white over the dark photo (`on-scene`) (2026-12-27).
@@ -57,6 +57,10 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   fotografía". Page title, photo descriptions and labels follow the language: add every new photo to `ALT_EN` in main.js.
 - Bali motorbike photo: it is a girl ("una niña") (2026-12-27).
 - Entrance: the two enter buttons are what stands out; "Mejor con auriculares" is white but small and quiet (2026-12-27).
+- "Mirar hasta sentir." stays in Spanish in BOTH languages on the intro and closing screens; English adds a small
+  "Look until you feel." under it (`motto-tr`). The English About text keeps its translated line (2026-12-27).
+- Cover line stays "Redactora creativa & fotógrafa" / "Copywriter & photographer": Isabel chose it over
+  "Fotografía y escritura" (2026-12-27).
 - One step at a time: private preview with a numbered list of changes, Isabel approves, then publish (2026-12-27).
 
 ## Every edit

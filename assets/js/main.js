@@ -177,7 +177,7 @@ function interval() {
 }
 // presentación: la primera pantalla al deslizar, antes de Bali
 const intro = document.createElement('div'); intro.className = 'slide chap endcard intro';
-intro.innerHTML = `<div class="chap-in"><b data-i18n="intro-big">Mirar hasta sentir.</b><span class="sub" data-i18n="intro-sub">Fotografía y textos para marcas, editoriales y proyectos que quieren contar lo cotidiano con profundidad.</span></div>`;
+intro.innerHTML = `<div class="chap-in"><b lang="es">Mirar hasta sentir.</b><span class="motto-tr" data-i18n="motto-tr"></span><span class="sub" data-i18n="intro-sub">Fotografía y textos para marcas, editoriales y proyectos que quieren contar lo cotidiano con profundidad.</span></div>`;
 track.appendChild(intro); SL.push({ el: intro, p: null, t: 'intro' });
 let last = null;
 PH.forEach(ph => {
@@ -201,7 +201,7 @@ PH.forEach(ph => {
 });
 interval();
 const end = document.createElement('div'); end.className = 'slide chap endcard';
-end.innerHTML = `<div class="chap-in"><b data-i18n="end-big">Mirar hasta sentir.</b><span class="thanks" data-i18n="end-thanks">Gracias por mirar despacio.</span><div class="row"><button class="hov" data-open="p-about" data-i18n="end-about">Sobre mí</button><a class="hov" href="#top" data-i18n="end-back">Volver a la lluvia ↑</a></div><a class="end-mail" href="mailto:projects@isabelperez.net">projects@isabelperez.net</a></div>`;
+end.innerHTML = `<div class="chap-in"><b lang="es">Mirar hasta sentir.</b><span class="motto-tr" data-i18n="motto-tr"></span><span class="thanks" data-i18n="end-thanks">Gracias por mirar despacio.</span><div class="row"><button class="hov" data-open="p-about" data-i18n="end-about">Sobre mí</button><a class="hov" href="#top" data-i18n="end-back">Volver a la lluvia ↑</a></div><a class="end-mail" href="mailto:projects@isabelperez.net">projects@isabelperez.net</a></div>`;
 track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
   $('#tot').textContent = String(PH.length).padStart(2, '0');
 
@@ -700,9 +700,8 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "ch-car-s": "Wash cycle",
     "ch-hil-m": "Photography · Studio portrait",
     "ch-hil-s": "A study in grey",
-    "intro-big": "Look until you feel.",
+    "motto-tr": "Look until you feel.",
     "intro-sub": "Photography and writing for brands, publications and projects that want to tell everyday life in depth.",
-    "end-big": "Look until you feel.",
     "end-thanks": "Thank you for looking slowly.",
     "end-svc": "Services",
     "end-about": "About",

@@ -166,6 +166,9 @@ body{transition:background-color 1.4s ease}
 .endcard .row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:baseline;margin-top:18px}
 .endcard .row>*{margin:0;border-bottom:1px solid currentColor;padding-bottom:3px;line-height:1.4}
 .endcard .row a.hov{background:none}.endcard .row a.hov:hover,.endcard .row a.hov:focus-visible{opacity:.55}
+/* tu frase queda en español en los dos idiomas; en inglés lleva debajo la traducción */
+.motto-tr{text-transform:none;letter-spacing:0;font-size:clamp(15px,1.35vw,20px);line-height:1.4;color:var(--ink)}
+.motto-tr:empty{display:none}
 .end-mail{margin-top:18px;text-transform:none;letter-spacing:0;font-size:clamp(15px,1.35vw,20px);line-height:1.4;border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .3s}
 .end-mail:hover,.end-mail:focus-visible{opacity:.55}
 @media (max-width:760px){.card figure{--om:.35}.cap{flex-direction:column;gap:4px}.cap .w{text-align:left}}
