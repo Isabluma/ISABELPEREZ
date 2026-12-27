@@ -23,7 +23,7 @@ ul{padding:0;list-style:none}
 
 /* ---------- interfaz fija ---------- */
 .ui{position:fixed;z-index:40;transition:color .5s}
-.cover-on .ui{color:#fff}
+.cover-on .ui,.on-scene .ui{color:#fff}
 .tl{top:max(var(--gut),env(safe-area-inset-top));left:var(--gut)}
 .tr{top:max(var(--gut),env(safe-area-inset-top));right:var(--gut);display:flex;gap:18px}
 .tl,.tr{transition:transform .7s var(--ease),opacity .7s,color .5s}

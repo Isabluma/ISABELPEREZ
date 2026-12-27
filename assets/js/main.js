@@ -283,6 +283,8 @@ if (sNow && sNow.t === 'card') {
     if (body.style.backgroundColor !== tint) { body.style.backgroundColor = tint; body.style.setProperty('--tint', tint); }
     // la lluvia acompaña: fuerte en la portada, más suave entre las fotos
     if (!reel.muted && !fading) { try { reel.volume = viewer.classList.contains('open') ? RAIN * .3 : RAIN * (1 - c * .55); } catch (e) {} }
+    // sobre la foto oscura de cada portada de proyecto, los textos fijos pasan a blanco
+    body.classList.toggle('on-scene', SL[now].t === 'chap' && scrollY > top - H * .45);
     curSlide = now;
     if (kk !== target) raf = requestAnimationFrame(tick);
   }
