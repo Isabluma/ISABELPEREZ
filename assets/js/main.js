@@ -84,7 +84,6 @@ function prime(el) {
     ['js','js-08-risa',1066,1600,'Stephanie ríe con una porción de pizza en la mano mientras Jose sostiene la caja',72,14,5],
     ['js','js-09-mar',1066,1600,'Frente al mar, Jose le da pizza a Stephanie, descalza y con los pies llenos de arena',78,10,4],
     ['nat','nat-01-hombro',1078,717,'Natalia mira por encima del hombro, con el pelo cayéndole sobre un ojo, a la luz del sol',56,22,0],
-    ['nat','nat-02-sentada',562,1010,'Natalia sentada, abrazada a sus rodillas, con los ojos cerrados y el pelo largo al sol',74,12,5],
     ['nat','nat-03-perfil',1600,1739,'Perfil de Natalia con el pelo cruzándole la cara, contra una pared clara',70,15,5],
     ['nat','nat-04-sombra',559,1016,'Silueta a contraluz del perfil de Natalia, con la barbilla alzada y el mar al fondo',76,10,4],
     ['nat','nat-05-jersey',1600,2462,'En blanco y negro, una mujer se quita un jersey de punto que le cubre la cara',80,8,5],
@@ -153,7 +152,6 @@ function prime(el) {
     '',
     '',
     '',
-    '',
   ];
 
   const track = $('#track');
@@ -167,7 +165,7 @@ function prime(el) {
 const SL = [];
 const OFF = [[-5,-2],[4,2],[-2,3],[6,-1],[-6,1],[3,-3],[0,2],[-4,-1]];
 // foto de cada escena (posición en la lista PH): Bali = la luz entre las piedras, Guatemala = el volcán, The Table Club = la comida en el auto
-const HERO = { bali: 5, guate: 8, table: 19, js: 23, nat: 32, car: 43, hil: 44 };
+const HERO = { bali: 5, guate: 8, table: 19, js: 23, nat: 32, car: 42, hil: 43 };
 // encuadre de la portada cuando hay que recortarla (para no cortar la cara)
 const HPOS = { hil: '50% 22%' };
 // fotos que se muestran completas, sin el zoom del paralaje (el motivo toca el borde)
