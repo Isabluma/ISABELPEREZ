@@ -719,7 +719,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "svc-photo-h": "Photography",
     "svc-brand-h": "Branding",
     "svc-photo": "<li>Documentary and editorial</li><li>Portraits and intimate weddings</li>",
-    "based": "Based in Miami. I work here, and wherever I’m needed.",
+    "based": "Miami. Available worldwide.",
     "inq": "For business inquiries, please email:",
     "svc-k2": "What I do",
     "bali-k": "01 · Bali · Essay",
