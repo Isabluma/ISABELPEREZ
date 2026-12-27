@@ -70,6 +70,10 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Photo selection for the rest (2026-12-27): Guatemala 9 (volcano only on the cover), The Table Club 4, Hilda 4 (hil-01 only
   on the cover, hil-06 out), Testigo 9, Natalia 4, Carmen 6 (car-02 out; car-07 is both cover and last photo on purpose:
   the cycle ends where it began). Removed files stay in assets/img.
+- No place/year line on projects, and the blank pauses between projects stay empty: Isabel's choice (2026-12-27).
+- Bali essay on screen (branch `bali-ensayo`, waiting for Isabel's approval): the last Bali photo grows to fill the screen and the WHOLE
+  essay passes over it stanza by stanza (`essay*`, `ES` in main.js; text read from the panel, one source). She rejected cutting the
+  essay into fragments beside the photos. Her recorded voice may come later (2026-12-27).
 - The girls in Bali (motorbike) and Guatemala stay as documentary work without family permission: never use them in ads,
   products or as the sharing image (2026-12-27).
 - `cap-N` keys in EN follow the photo position in PH: renumber them when photos are added or removed.

@@ -174,6 +174,28 @@ body{transition:background-color 1.4s ease}
 @media (max-width:760px){.card figure{--om:.35}.cap{flex-direction:column;gap:4px}.cap .w{text-align:left}}
 @media (hover:none){.card figure{cursor:pointer}}
 
+/* ---------- el ensayo de Bali: la última foto se abre y el texto pasa encima ---------- */
+.slide.grows{transform:none;opacity:1}
+.slide.grows .ph{filter:none}
+.slide.essay{clip-path:none;color:#fff}
+.es-bg{position:absolute;overflow:hidden;background:#0d0d0c}
+.es-bg img{width:100%;height:100%;object-fit:cover}
+.es-bg::after{content:"";position:absolute;inset:0;background:rgb(8,8,8);opacity:var(--dk,0)}
+.es-t{position:absolute;inset:0;display:grid;place-items:center;padding:70px 28px 110px;text-transform:none;letter-spacing:-.005em;
+  font:400 clamp(18px,1.75vw,28px)/1.55 var(--f);text-align:center}
+.es-s{grid-area:1/1;max-width:min(38em,100%);text-wrap:balance;transition:opacity .5s ease;opacity:0}
+.es-s.on{opacity:1;transition-duration:.01s}
+.es-s span{display:block;opacity:0;transform:translateY(10px);filter:blur(5px)}
+.es-s.on span{opacity:1;transform:none;filter:none;transition:opacity 1.3s ease,transform 1.5s var(--ease),filter 1.3s ease;transition-delay:calc(.3s + var(--l) * .42s)}
+.es-s:not(.on) span{transition:opacity 0s .5s,transform 0s .5s,filter 0s .5s}
+.es-s.s{font-weight:600;font-size:1.3em;line-height:1.35}
+.es-s.es-h{font:700 clamp(38px,6vw,104px)/.95 var(--d);letter-spacing:-.03em;transition-duration:.9s}
+.es-go{position:absolute;left:50%;bottom:calc(max(var(--gut),env(safe-area-inset-bottom)) + 42px);transform:translateX(-50%);opacity:0;transition:opacity .8s;pointer-events:none;padding:8px 10px}
+.reading.now .es-go{opacity:.75;pointer-events:auto}
+.reading.now .es-go:hover,.reading.now .es-go:focus-visible{opacity:1}
+@media (max-height:620px){.es-t{padding:52px 20px 88px;font-size:15px;line-height:1.42}.es-go{bottom:calc(max(var(--gut),env(safe-area-inset-bottom)) + 26px)}}
+@media (prefers-reduced-motion:reduce){.es-s,.es-s span,.es-s.on span{transition:none;transform:none;filter:none}}
+
 /* gota de agua: el cursor de toda la página (solo con ratón) */
 .gota{position:fixed;z-index:300;left:0;top:0;width:88px;height:88px;pointer-events:none;opacity:0;will-change:transform;
   filter:drop-shadow(0 5px 7px rgba(0,0,0,.28))}
