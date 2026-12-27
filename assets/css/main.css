@@ -23,7 +23,7 @@ ul{padding:0;list-style:none}
 
 /* ---------- interfaz fija ---------- */
 .ui{position:fixed;z-index:40;transition:color .5s}
-.cover-on .ui{color:#fff}
+.cover-on .ui,.on-scene .ui{color:#fff}
 .tl{top:max(var(--gut),env(safe-area-inset-top));left:var(--gut)}
 .tr{top:max(var(--gut),env(safe-area-inset-top));right:var(--gut);display:flex;gap:18px}
 .tl,.tr{transition:transform .7s var(--ease),opacity .7s,color .5s}
@@ -78,7 +78,7 @@ ul{padding:0;list-style:none}
 .gate .opts{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .gate button{padding:13px 20px;border:1px solid rgba(255,255,255,.5);border-radius:999px;transition:background .3s,color .3s}
 .gate button:hover,.gate button:focus-visible{background:#fff;color:#000}
-.gate .hp{color:rgba(255,255,255,.38);font-size:10px}
+.gate .hp{color:rgba(255,255,255,.72);font-size:11px}
 
 /* ---------- experiencia: gotas sobre la portada ---------- */
 .drop{position:absolute;z-index:1;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px solid rgba(255,255,255,.6);
@@ -104,7 +104,7 @@ body{transition:background-color 1.4s ease}
   clip-path:inset(calc(var(--r,1) * 100%) 0 0 0);opacity:calc(1 - var(--u,0) * 1.05);transform:scale(calc(1 - var(--u,0) * .08));
   will-change:clip-path,transform,opacity}
 .slide.now{pointer-events:auto}
-.card figure{display:grid;gap:12px;margin:0;transform:translate(calc(var(--ox,0vw) * var(--om,1)),calc(var(--oy,0vh) * var(--om,1)));cursor:none}
+.card figure{display:grid;gap:12px;margin:0;transform:translate(calc(var(--ox,0vw) * var(--om,1)),calc(var(--oy,0vh) * var(--om,1)));cursor:zoom-in}
 .card .ph{position:relative;overflow:hidden;background:#dcdcd9;filter:brightness(calc(1 - var(--u,0) * .45));clip-path:inset(0);transition:clip-path .8s var(--ease)}
 .card figure:hover .ph{clip-path:inset(1.4%)}
 .card img{display:block;object-fit:cover;transform:translateY(var(--py,0px)) scale(calc(1.14 - (1 - var(--r,1)) * .1))}
@@ -156,18 +156,19 @@ body{transition:background-color 1.4s ease}
   transition:opacity .35s,transform .5s var(--ease)}
 .pv.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
 .pv img{display:block;width:100%;height:auto}
-@media (max-width:760px){.where{display:none}}
+/* móvil: el menú no se esconde y el proyecto actual se lee abajo a la izquierda */
+@media (max-width:760px){
+  .where{top:auto;bottom:max(var(--gut),env(safe-area-inset-bottom));writing-mode:horizontal-tb;transform:none;gap:8px}
+  .nav-up .tr{transform:none;opacity:1;pointer-events:auto}
+}
 @media (hover:none){.pv{display:none}}
 .endcard .row{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;align-items:baseline;margin-top:18px}
 .endcard .row>*{margin:0;border-bottom:1px solid currentColor;padding-bottom:3px;line-height:1.4}
 .endcard .row a.hov{background:none}.endcard .row a.hov:hover,.endcard .row a.hov:focus-visible{opacity:.55}
+.end-mail{margin-top:14px;text-transform:none;letter-spacing:0;font-size:clamp(15px,1.35vw,20px);border-bottom:1px solid currentColor;padding-bottom:3px;transition:opacity .3s}
+.end-mail:hover,.end-mail:focus-visible{opacity:.55}
 @media (max-width:760px){.card figure{--om:.35}.cap{flex-direction:column;gap:4px}.cap .w{text-align:left}}
 @media (hover:none){.card figure{cursor:pointer}}
-
-/* cursor */
-.cur{position:fixed;z-index:45;left:0;top:0;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:var(--ink);color:#fff;
-  display:grid;place-items:center;pointer-events:none;transform:scale(0);transition:transform .35s var(--ease)}
-.cur.on{transform:scale(1)}
 
 /* ---------- índice ---------- */
 .index{position:fixed;inset:0;z-index:55;background:var(--bg);overflow-y:auto;padding:max(var(--gut),env(safe-area-inset-top)) var(--gut) max(var(--gut),env(safe-area-inset-bottom));display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .5s}
@@ -212,7 +213,7 @@ body{transition:background-color 1.4s ease}
   .bl{max-width:calc(100vw - 2 * var(--gut) - 165px);text-wrap:balance}
   .panel{grid-template-columns:0 1fr}
 }
-@media (hover:none){.cur{display:none}.card{cursor:pointer}}
+@media (hover:none){.card{cursor:pointer}}
 @media (max-width:760px){.hint{bottom:auto;top:46%}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .name span{opacity:1;transform:none;filter:none}.drop{display:none}}
 /* ---------- lo que hago (dentro de Sobre mí, discreto) ---------- */

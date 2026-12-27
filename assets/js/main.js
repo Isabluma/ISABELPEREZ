@@ -44,7 +44,7 @@ function prime(el) {
   const CH = {
     bali:  { n:'01', t:'Bali', s:'Iba pasando la vida', m:'Fotografía y ensayo', read:'p-bali', readT:'Leer el ensayo' },
     guate: { n:'02', t:'Guatemala', s:'Orilla de fuego', m:'Fotografía y ensayo', read:'p-guate', readT:'Leer «Poesía geográfica»' },
-    table: { n:'03', t:'The Table Club', s:'Concepto, identidad y escritura de marca', m:'Copy y fotografía', read:'p-table', readT:'Ver los textos' },
+    table: { n:'03', t:'The Table Club', s:'Concepto, identidad y escritura de marca', m:'Textos y fotografía', read:'p-table', readT:'Ver los textos' },
     js:    { n:'04', t:'Testigo', tEn:'Witness', s:'Jose & Stephanie', m:'Fotografía · Boda civil', video:'js-zapatos' },
     nat:   { n:'05', t:'Natalia', s:'Piel y luz', m:'Fotografía · Retrato íntimo', video:'nat-cama' },
     car:   { n:'06', t:'Carmen', s:'Ciclo de lavado', m:'Fotografía · Editorial' },
@@ -84,7 +84,6 @@ function prime(el) {
     ['js','js-08-risa',1066,1600,'Stephanie ríe con una porción de pizza en la mano mientras Jose sostiene la caja',72,14,5],
     ['js','js-09-mar',1066,1600,'Frente al mar, Jose le da pizza a Stephanie, descalza y con los pies llenos de arena',78,10,4],
     ['nat','nat-01-hombro',1078,717,'Natalia mira por encima del hombro, con el pelo cayéndole sobre un ojo, a la luz del sol',56,22,0],
-    ['nat','nat-02-sentada',562,1010,'Natalia sentada, abrazada a sus rodillas, con los ojos cerrados y el pelo largo al sol',74,12,5],
     ['nat','nat-03-perfil',1600,1739,'Perfil de Natalia con el pelo cruzándole la cara, contra una pared clara',70,15,5],
     ['nat','nat-04-sombra',559,1016,'Silueta a contraluz del perfil de Natalia, con la barbilla alzada y el mar al fondo',76,10,4],
     ['nat','nat-05-jersey',1600,2462,'En blanco y negro, una mujer se quita un jersey de punto que le cubre la cara',80,8,5],
@@ -153,7 +152,6 @@ function prime(el) {
     '',
     '',
     '',
-    '',
   ];
 
   const track = $('#track');
@@ -167,7 +165,7 @@ function prime(el) {
 const SL = [];
 const OFF = [[-5,-2],[4,2],[-2,3],[6,-1],[-6,1],[3,-3],[0,2],[-4,-1]];
 // foto de cada escena (posición en la lista PH): Bali = la luz entre las piedras, Guatemala = el volcán, The Table Club = la comida en el auto
-const HERO = { bali: 5, guate: 8, table: 19, js: 23, nat: 32, car: 43, hil: 44 };
+const HERO = { bali: 5, guate: 8, table: 19, js: 23, nat: 32, car: 42, hil: 43 };
 // encuadre de la portada cuando hay que recortarla (para no cortar la cara)
 const HPOS = { hil: '50% 22%' };
 // fotos que se muestran completas, sin el zoom del paralaje (el motivo toca el borde)
@@ -199,12 +197,11 @@ PH.forEach(ph => {
   el.innerHTML = `<figure${NZ.has(ph.src) ? ' class="nz"' : ''} style="--ox:${o[0]}vw;--oy:${o[1]}vh"><div class="ph"><img data-src="${IMG(ph.src, 960)}" data-srcset="${SRCSET(ph.src)}" data-sizes="(max-width: 760px) 86vw, 50vw" alt="${ph.alt}" width="${ph.w}" height="${ph.h}" decoding="async"></div><figcaption class="cap"><span class="n">${String(ph.i + 1).padStart(2,'0')}</span><span class="w" data-i18n="cap-${ph.i}">${CAPS[ph.i] || ''}</span></figcaption></figure>`;
   const fig = $('figure', el);
   fig.addEventListener('click', () => openViewer(ph.i));
-  if (FINE) { fig.addEventListener('pointerenter', () => cur.classList.add('on')); fig.addEventListener('pointerleave', () => cur.classList.remove('on')); }
   ph.el = el; ph.s = SL.length; track.appendChild(el); SL.push({ el, p: ph.p, t: 'card', ph });
 });
 interval();
 const end = document.createElement('div'); end.className = 'slide chap endcard';
-end.innerHTML = `<div class="chap-in"><b data-i18n="end-big">Mirar hasta sentir.</b><span class="thanks" data-i18n="end-thanks">Gracias por mirar despacio.</span><div class="row"><button class="hov" data-open="p-about" data-i18n="end-about">Sobre mí</button><a class="hov" href="#top" data-i18n="end-back">Volver a la lluvia ↑</a></div></div>`;
+end.innerHTML = `<div class="chap-in"><b data-i18n="end-big">Mirar hasta sentir.</b><span class="thanks" data-i18n="end-thanks">Gracias por mirar despacio.</span><div class="row"><button class="hov" data-open="p-about" data-i18n="end-about">Sobre mí</button><a class="hov" href="#top" data-i18n="end-back">Volver a la lluvia ↑</a></div><a class="end-mail" href="mailto:projects@isabelperez.net">projects@isabelperez.net</a></div>`;
 track.appendChild(end); SL.push({ el: end, p: null, t: 'end' });
   $('#tot').textContent = String(PH.length).padStart(2, '0');
 
@@ -283,6 +280,7 @@ if (sNow && sNow.t === 'card') {
     if (body.style.backgroundColor !== tint) { body.style.backgroundColor = tint; body.style.setProperty('--tint', tint); }
     // la lluvia acompaña: fuerte en la portada, más suave entre las fotos
     if (!reel.muted && !fading) { try { reel.volume = viewer.classList.contains('open') ? RAIN * .3 : RAIN * (1 - c * .55); } catch (e) {} }
+    body.classList.toggle('on-scene', SL[now].t === 'chap' && scrollY > top - H * .45);
     curSlide = now;
     if (kk !== target) raf = requestAnimationFrame(tick);
   }
@@ -299,14 +297,12 @@ if (sNow && sNow.t === 'card') {
   size(); tick();
   addEventListener('load', () => { size(); req(); });
 
-  /* cursor */
-  const cur = $('#cur');
+  /* la vista previa del índice sigue al cursor */
 if (FINE) {
   const pvEl = document.getElementById('pv'); let cx = innerWidth / 2, cy = innerHeight / 2, mx = cx, my = cy;
   addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
   (function follow() {
     cx += (mx - cx) * (RM ? 1 : .18); cy += (my - cy) * (RM ? 1 : .18);
-    cur.style.left = cx.toFixed(1) + 'px'; cur.style.top = cy.toFixed(1) + 'px';
     if (pvEl.classList.contains('on')) { pvEl.style.left = cx.toFixed(1) + 'px'; pvEl.style.top = cy.toFixed(1) + 'px'; }
     requestAnimationFrame(follow);
   })();
@@ -374,14 +370,14 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
   let vi = 0;
   function show(i, d = 0) {
     if (i < 0 || i >= PH.length) return; vi = i; const ph = PH[i];
-    vImg.src = IMG(ph.src, innerWidth < 760 ? 960 : 1600); vImg.alt = ph.alt;
+    vImg.src = IMG(ph.src, innerWidth < 760 ? 960 : 1600); vImg.alt = altOf(ph);
     $('#v-n').textContent = String(i + 1).padStart(2, '0') + ' / ' + String(PH.length).padStart(2, '0') + ' — ' + TT(ph.p);
     $('#v-p').textContent = (LANG === 'en' && EN['cap-' + i]) || CAPS[i] || '';
     $('#v-prev').style.visibility = i === 0 ? 'hidden' : '';
     $('#v-next').style.visibility = i === PH.length - 1 ? 'hidden' : '';
     if (!RM) vImg.animate([{ opacity: 0, transform: `translateX(${d * 30}px)` }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.22,.8,.24,1)' });
   }
-  function openViewer(i) { cur.classList.remove('on'); viewer.classList.add('open'); show(i); $('#v-close').focus(); req(); }
+  function openViewer(i) { viewer.classList.add('open'); show(i); $('#v-close').focus(); req(); }
   const closeViewer = () => { viewer.classList.remove('open'); goTo(vi); req(); };
   $('#v-close').onclick = closeViewer; $('#v-stage').onclick = closeViewer;
   $('#v-prev').onclick = () => show(vi - 1, -1); $('#v-next').onclick = () => show(vi + 1, 1);
@@ -454,13 +450,13 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "gate-hp": "Best with headphones",
     "nav-index": "Work",
     "idx-k": "Work",
+    "sr-pr": "Projects",
     "idx-ph": "photos",
     "idx-f": "photographs · 7 projects",
     "nav-svc": "Services",
     "nav-about": "About",
     "bl": "Copywriter &amp; photographer",
     "hint": "Scroll",
-    "cur": "View",
     "close": "Close",
     "v-prev": "← Previous",
     "v-next": "Next →",
@@ -472,6 +468,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "svc-h": "Three ways of paying attention",
     "svc-brand": "<li>Visual identity and logo</li><li>Brand system</li><li>Packaging and applications</li><li>Art direction</li><li>Website design</li>",
     "svc-copy": "<li>Brand voice and writing</li><li>Website copy</li><li>Newsletters and email</li><li>Product naming and microcopy</li><li>Editorial writing and essays</li>",
+    "svc-copy-h": "Copywriting",
     "svc-photo-h": "Photography",
     "svc-brand-h": "Branding",
     "svc-photo": "<li>Documentary photography</li><li>Travel and editorial</li><li>Products with a story</li><li>Portraits</li><li>Photo and text projects together</li>",
@@ -536,7 +533,7 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "cap-10": "Something far larger than itself.",
     "cap-11": "Joy, hope, weariness, love.",
     "cap-12": "I love getting lost in places I’ve never called home.",
-    "cap-13": "History began long before you came.",
+    "cap-13": "An ancient language makes the past audible.",
     "cap-14": "A stranger’s face hands you back something you thought was yours.",
     "cap-15": "Coming close enough to other lives.",
     "cap-16": "None of them is truly foreign.",
@@ -547,6 +544,71 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
     "cap-22": "There’s always room for one more.",
   };
   Object.keys(CH).forEach(k => { if (CH[k].tEn) { EN[`ch-${k}-t`] = TTL(CH[k].tEn); EN[`ch-${k}-tt`] = CH[k].tEn; } });
+  /* descripciones de las fotos en inglés (lectores de pantalla) */
+  const ALT_EN = {
+    "bali-01-cesta": "A woman walks down a Bali street with a basket on her head",
+    "bali-04-calle": "A person carrying tubs on their head beside a statue and motorbikes",
+    "bali-02-moto": "A child on a motorbike looks at the camera",
+    "bali-06-templo": "Temple roofs against a blue sea",
+    "bali-07-surfista": "A surfer walks out of the water between large rocks",
+    "bali-03-rocas": "Golden light and sea between two rock walls",
+    "bali-08-roca": "A rock with a flag under a dusk sky",
+    "bali-05-movimiento": "A Bali street blurred by movement at nightfall",
+    "guate-07-volcan": "A volcano over Lake Atitlán, framed by branches",
+    "guate-06-atitlan": "A boat and a helicopter over Lake Atitlán",
+    "guate-09-bandera": "The Guatemalan flag on a wooden pole against the sky",
+    "guate-08-saludo": "A man in a hat waves, smiling, on a brightly painted street",
+    "guate-03-mural": "A woman walks past a colorful mural",
+    "guate-05-canastas": "Baskets in a window beside a wall painted with birds",
+    "guate-02-nina": "A little girl looks at the camera beside a window and a green post",
+    "guate-10-banca": "Two women in embroidered clothing sit on a bench against a white wall",
+    "guate-04-arbol": "Two women sit under a tree beside a painted square",
+    "guate-01-corredor": "A shaded corridor with columns and light between the plants",
+    "table-03-empaque": "An olive green Table Club paper bag",
+    "table-01-mesa": "Table Club meals on the trunk of an old car",
+    "table-02-olive-hour": "Olive green ceramic dishes",
+    "table-05-merch": "Table Club cap and socks in their packaging",
+    "table-04-cena": "A man tastes a Table Club meal at a table by the sea at night",
+    "js-03-camino": "The couple walk away, hand in hand, among the trees",
+    "js-01-miradas": "Jose and Stephanie, hand in hand in a pine forest, look at each other and smile",
+    "js-05-bosque": "The couple stand, small, in the middle of a path lined with tall pines",
+    "js-02-ramo": "Stephanie, holding a bouquet of white anemones, looks to one side; Jose smiles behind her",
+    "js-10-zapatos": "Jose walks through the forest carrying Stephanie’s white shoes",
+    "js-06-escalinata": "Jose and Stephanie sit on the stone steps of a building, looking at each other",
+    "js-07-frente": "In black and white, Stephanie kisses the forehead of Jose, who leans toward her",
+    "js-08-risa": "Stephanie laughs with a slice of pizza in her hand while Jose holds the box",
+    "js-09-mar": "By the sea, Jose feeds pizza to Stephanie, barefoot, her feet covered in sand",
+    "nat-01-hombro": "Natalia looks over her shoulder in the sunlight, hair falling over one eye",
+    "nat-03-perfil": "Natalia in profile, hair across her face, against a pale wall",
+    "nat-04-sombra": "Backlit silhouette of Natalia’s profile, chin raised, the sea behind her",
+    "nat-05-jersey": "In black and white, a woman pulls off a knitted sweater that covers her face",
+    "car-01-lavadora": "Carmen, her back to us with a wing tattoo, reaches into a washing machine and looks at the camera over her shoulder",
+    "car-02-noticias": "Carmen reads The Miami Times, one hand in her hair, beside a row of dryers",
+    "car-03-espera": "Carmen, in a dark vest and an evil eye necklace, sits holding a hanger and looks to one side",
+    "car-04-ropa": "On film, Carmen holds denim and a plaid shirt under a fluorescent tube",
+    "car-05-cambio": "Carmen reads the newspaper against a wall, beside a change machine with a large dollar sign",
+    "car-06-banco": "Carmen sits on a wooden bench among white tiles and coin machines, facing the camera",
+    "car-07-giro": "In black and white and in motion, Carmen turns her head; hair covers her eyes and the tattoo on her back shows",
+    "hil-01-suelo": "Hilda leans on the studio floor in a white top and leather trousers, facing the camera",
+    "hil-02-pared": "Hilda in profile against a pale wall, one hand raised and the other in her pocket, looks at the camera",
+    "hil-03-chaleco": "Hilda sits on the floor in a black vest and jeans, hand on her chin",
+    "hil-04-tumbada": "Hilda lies on her side on the studio floor, head resting on her hand",
+    "hil-05-mirada": "Hilda reclines on the floor, holding her white top, and looks at the camera",
+    "hil-06-perfil": "Hilda in profile, long hair falling down her back, looks at the camera",
+  };
+  const altOf = ph => (LANG === 'en' && ALT_EN[ph.src]) || ph.alt;
+  // título, descripción y etiquetas para lectores de pantalla: [selector, atributo, inglés]
+  const META_EN = [
+    ['meta[name="description"]', 'content', 'Isabel Pérez, copywriter and photographer. Documentary photography, brand concept, identity and writing. Look until you feel.'],
+    ['.name', 'aria-label', 'Isabel Pérez — Copywriter and photographer'],
+    ['nav.ui', 'aria-label', 'Main'],
+    ['#reel', 'aria-label', 'Water drops on glass, in black and white'],
+    ['#expo', 'aria-label', 'Photographs'],
+    ['#index', 'aria-label', 'Index of photographs'],
+    ['#viewer', 'aria-label', 'Enlarged photograph'],
+    ['.portrait', 'alt', 'Black and white portrait of Isabel Pérez'],
+  ].map(([s, a, en]) => ({ el: $(s), a, en, es: $(s).getAttribute(a) }));
+  const TITLE = { es: document.title, en: 'Isabel Pérez — Copywriter and photographer' };
   let LANG = 'es';
   function soundText() {
     return reel.muted ? (LANG === 'en' ? 'Listen to the rain' : 'Escuchar la lluvia') : (LANG === 'en' ? 'Mute' : 'Silenciar');
@@ -560,6 +622,9 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
       if (v !== undefined && el.innerHTML !== v) el.innerHTML = v;
     });
     $$('[data-al-en]').forEach(el => { if (!el.dataset.alEs) el.dataset.alEs = el.getAttribute('aria-label'); el.setAttribute('aria-label', l === 'en' ? el.dataset.alEn : el.dataset.alEs); });
+    document.title = TITLE[l];
+    META_EN.forEach(m => m.el.setAttribute(m.a, m[l]));
+    PH.forEach(ph => { $('img', ph.el).alt = altOf(ph); });
     if (lastP) $('#w-p').textContent = TT(lastP);
     $$('.langs button').forEach(b => { const on = b.dataset.lang === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
     $('#sound-t').textContent = soundText();

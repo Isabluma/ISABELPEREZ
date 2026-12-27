@@ -44,6 +44,13 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   contar lo cotidiano con profundidad." (EN: "Look until you feel." + "Photography and writing for
   brands, publications and projects that want to tell everyday life in depth.") (2026-12-08).
 
+- Repairs approved in principle 2026-12-27 (branch `reparaciones`, pending Isabel's preview approval): no "Ver" cursor
+  circle; interface text turns white on project covers (`on-scene`); on phones the menu stays and the project name shows;
+  email on the closing screen; Spanish uses "Redacción creativa", "Boletines y correos", "Lema"; page title and photo
+  descriptions follow the language (`ALT_EN`, `META_EN` in main.js: add an entry for every new photo).
+- Authenticity first: no invented quotes, sounds, credits or client claims; sound recorded elsewhere is never passed off
+  as from the place shown.
+
 ## Every edit
 - Focused change; preserve unrelated content
 - Check ES and EN, desktop (~1440px) and mobile (~390px)
