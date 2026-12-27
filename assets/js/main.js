@@ -142,7 +142,6 @@ function prime(el) {
 
   const track = $('#track');
   const body = document.body, cover = $('#top'), expo = $('#expo');
-  const TINT = { none: 'rgb(239, 239, 237)', bali: 'rgb(240, 234, 224)', guate: 'rgb(241, 229, 221)', table: 'rgb(233, 234, 222)', js: 'rgb(238, 233, 229)', nat: 'rgb(236, 233, 230)', car: 'rgb(234, 235, 233)', hil: 'rgb(235, 235, 234)' };
   const reel = $('#reel'), viewer = $('#viewer');
   const RAIN = .4; // volumen máximo de la lluvia (0 a 1): moderado
   let fading = false;
@@ -318,10 +317,6 @@ if (sNow && sNow.t === 'card') {
   $('#w-c').textContent = String(pos).padStart(2, '0') + ' / ' + String(list.length).padStart(2, '0');
 }
     $('#pr').style.setProperty('--pr', Math.min(1, k / (SL.length - 1)).toFixed(3));
-    // la luz de cada proyecto
-    const p = SL[now].p;
-    const tint = scrollY < top - H * .3 || !p ? TINT.none : TINT[p];
-    if (body.style.backgroundColor !== tint) { body.style.backgroundColor = tint; body.style.setProperty('--tint', tint); }
     // la lluvia acompaña: fuerte en la portada, más suave entre las fotos
     if (!reel.muted && !fading) { try { reel.volume = viewer.classList.contains('open') ? RAIN * .3 : RAIN * (1 - c * .55); } catch (e) {} }
     // sobre la foto oscura de cada portada de proyecto, los textos fijos pasan a blanco

@@ -86,6 +86,7 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   screen of thetableclub.io (`web()` in main.js), which she designed and built from scratch; it does not count as a photo. Desktop = homepage (car, her
   favorite), phone = Market. Link only, no sentence: she rejected every line proposed. The car photo
   also stays as the second photo: her choice (2026-12-27).
+- Step 32: one single paper white (`--bg`) behind every project; no tint per project (2026-12-27).
 - One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
 - The 39-step checklist is the guide: name the step number each time, and tick it off when it closes (2026-12-27).
 - No dashes (—, –, -) as punctuation in her essays or visible texts: they read as AI to her. Use her own punctuation: period, comma,
