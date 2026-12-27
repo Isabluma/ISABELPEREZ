@@ -184,13 +184,14 @@ function essayText() {
   });
 }
 // en pantallas anchas cabe entero, en columnas; si no cabe (teléfono), es una página que se lee deslizando
+let VZ = 1; // compensa que unas letras se ven más pequeñas que otras
 function essayFit(E, H, W) {
   const p = E.txt, box = p.parentNode, st = p.style;
   const top = 76, bot = 84; let ok = false;
   E.el.classList.remove('flow');
   if (W >= 1000) for (const [n, max, min] of [[2, 22, 18], [3, 18, 15.5], [4, 15, 13.5]]) {
     for (let fs = max; fs >= min && !ok; fs -= .5) {
-      st.columnCount = n; st.fontSize = fs + 'px';
+      st.columnCount = n; st.fontSize = (fs * VZ).toFixed(2) + 'px';
       ok = p.offsetHeight <= H - top - bot && p.scrollWidth <= p.clientWidth + 1;
     }
     if (ok) break;
@@ -866,4 +867,19 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
   let savedLang = null;
   try { savedLang = localStorage.getItem('ip-lang'); } catch (e) {}
   setLang(savedLang === 'en' || savedLang === 'es' ? savedLang : ((navigator.language || 'es').toLowerCase().startsWith('es') ? 'es' : 'en'));
+
+  /* PRUEBA (paso 26): comparar letras para la voz de Isabel. No va a la página publicada */
+  const LETRAS = [['Archivo', '"Archivo",sans-serif', 1, 1.5], ['EB Garamond', '"EB Garamond",serif', 1.2, 1.38], ['Newsreader', '"Newsreader",serif', 1.1, 1.45], ['Courier Prime', '"Courier Prime",monospace', .95, 1.5]];
+  const bar = document.createElement('div'); bar.className = 'letras';
+  bar.innerHTML = '<span>Letra</span>' + LETRAS.map((l, i) => `<button data-letra="${i}" aria-label="Letra ${i + 1}">${i + 1}</button>`).join('');
+  body.appendChild(bar);
+  function letra(i) {
+    const l = LETRAS[i], r = document.documentElement.style; VZ = l[2];
+    r.setProperty('--v', l[1]); r.setProperty('--vz', l[2]); r.setProperty('--vl', l[3]);
+    $$('button', bar).forEach((b, k) => b.classList.toggle('on', k === i));
+    size(); req();
+    if (document.fonts) Promise.all([400, 600].map(w => document.fonts.load(w + ' 16px ' + l[1].split(',')[0]))).then(() => { size(); req(); }).catch(() => {});
+  }
+  bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) letra(+b.dataset.letra); });
+  letra(0);
 })();

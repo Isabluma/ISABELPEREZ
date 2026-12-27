@@ -75,7 +75,10 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   to fill the screen and the WHOLE essay appears over it as ONE page (`ESSAY`, `ESS`, `essay*` in main.js): columns on wide screens
   (`essayFit`), one continuous scrolling page on phones. Text is read from the panels (one source). They are the only two projects
   with a narrative essay. She rejected fragments beside the photos, and stanza by stanza (too slow, felt long).
-  Her recorded voice may come later (2026-12-27).
+  No voice-over: Isabel tried her recorded voice on Guatemala and rejected it. Do not propose it again (2026-12-27).
+- Step 25: photo sizes in Bali stay as they are; Isabel saw the small dusk rock and preferred it normal (2026-12-27).
+- One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
+- The 39-step checklist is the guide: name the step number each time, and tick it off when it closes (2026-12-27).
 - No dashes (—, –, -) as punctuation in her essays or visible texts: they read as AI to her. Use her own punctuation: period, comma,
   semicolon or line break (2026-12-27).
 - The girls in Bali (motorbike) and Guatemala stay as documentary work without family permission: never use them in ads,

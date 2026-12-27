@@ -299,3 +299,14 @@ body{transition:background-color 1.4s ease}
   .idx .i-m{display:none}
   .idx .i-c{grid-column:3/4}
 }
+
+/* PRUEBA (paso 26) */
+.es-p,.flow .es-p,#p-bali .prose,#p-guate .prose{font-family:var(--v,var(--f));line-height:var(--vl,1.5)}
+.flow .es-p,#p-bali .prose,#p-guate .prose{font-size:calc(16px * var(--vz,1))}
+.es-p h2{font-family:var(--d)}
+.cap .w{font-family:var(--v,var(--f));font-size:calc(13.5px * var(--vz,1));line-height:1.35}
+.letras{position:fixed;z-index:50;left:50%;top:max(10px,env(safe-area-inset-top));transform:translateX(-50%);display:none;align-items:center;gap:4px;padding:5px 8px 5px 14px;background:#fff;color:#0e0e0e;border-radius:99px;box-shadow:0 2px 14px rgba(0,0,0,.25)}
+.entered .letras{display:flex}
+.letras button{width:32px;height:32px;border-radius:50%}
+.letras button.on{background:#0e0e0e;color:#fff}
+@media (max-width:760px){.letras{top:auto;bottom:62px}.letras button{width:38px;height:38px}}
