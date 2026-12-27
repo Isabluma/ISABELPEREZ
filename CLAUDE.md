@@ -92,6 +92,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
 - Step 35: "Miami. Worldwide." in BOTH languages (her choice, an exception to the Spanish-only rule) above the email in About. She travels for work. City only, no "working on now"
   line (2026-12-27).
 - One single link for the site: no separate address per project (Isabel's choice, 2026-12-27).
+- Isabel closed this round on 2026-12-27: 33 of 39 steps done. Left open, only if she asks: 20 (full-size nat-04-sombra file), 28 (five
+  strangers), 36 (manifesto, private), 37 (editors and brands), 38 ("Tarde por una sombra"), 39 ("Lavanderías").
 - The 39-step checklist is the guide: name the step number each time, and tick it off when it closes (2026-12-27).
 - No dashes (—, –, -) as punctuation in her essays or visible texts: they read as AI to her. Use her own punctuation: period, comma,
   semicolon or line break (2026-12-27).
