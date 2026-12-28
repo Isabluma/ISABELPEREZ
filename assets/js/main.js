@@ -430,13 +430,6 @@ if (sNow && sNow.t === 'card') {
     }
     return null;
   }
-  // al llegar a una foto, la gota deja la misma onda que en la portada
-  function gotaRing(s) {
-    if (RM) return;
-    const box = $('.ph', s.el), r = box.getBoundingClientRect(), d = document.createElement('span'); d.className = 'drop ink';
-    d.style.left = (mx - r.left) + 'px'; d.style.top = (my - r.top) + 'px';
-    box.appendChild(d); setTimeout(() => d.remove(), 1800);
-  }
   // la lente: a dónde mira cada punto y cuánta luz recibe. Cambia despacio, así que se recalcula por franjas y no en cada fotograma
   const out = gctx.createImageData(GN, GN), D = out.data;
   const lens = () => ({ p: new Int32Array(GN * GN), x: new Float32Array(GN * GN), y: new Float32Array(GN * GN), s: new Float32Array(GN * GN), h: new Float32Array(GN * GN), e: new Float32Array(GN * GN), a: new Uint8Array(GN * GN) });
@@ -482,7 +475,7 @@ if (sNow && sNow.t === 'card') {
   function gotaDraw(x, y, now) {
     gotaWarm();
     const live = gotaLive(), over = gotaOver(live);
-    if (!!over !== gOn) { gOn = !!over; if (gOn) gotaRing(over); }
+    gOn = !!over;
     // sobre una foto, entera; en el resto, algo menor; sobre un enlace, pequeña y precisa
     const size = !gSeen || mx < 0 ? 0 : (gOn ? 1 : gHot ? .46 : .74) * (gDown ? .86 : 1);
     gK += (size - gK) * (RM ? 1 : .24);
@@ -587,19 +580,6 @@ addEventListener('keydown', e => {
   if (i < 0) { scrollTo({ top: 0, behavior: RM ? 'auto' : 'smooth' }); return; }
   scrollTo({ top: expo.offsetTop + posOf(i) * STEP, behavior: RM ? 'auto' : 'smooth' });
 });
-/* si alguien se queda quieto mirando una foto, cae una gota */
-let idle = Date.now();
-['scroll', 'pointermove', 'keydown', 'touchstart'].forEach(ev => addEventListener(ev, () => { idle = Date.now(); }, { passive: true }));
-setInterval(() => {
-  if (RM || document.hidden || Date.now() - idle < 7000) return;
-  const s = SL[curSlide]; if (!s || s.t !== 'card' || viewer.classList.contains('open')) return;
-  const ph = $('.ph', s.el), r = ph.getBoundingClientRect();
-  const d = document.createElement('span'); d.className = 'drop ink' + (Math.random() > .5 ? ' big' : '');
-  d.style.left = (r.width * (.25 + Math.random() * .5)) + 'px'; d.style.top = (r.height * (.25 + Math.random() * .5)) + 'px';
-  ph.appendChild(d); setTimeout(() => d.remove(), 1800);
-  idle = Date.now() - 3500;
-}, 1000);
-
   /* ir a una foto */
   function goTo(i) {
     scrollTo({ top: expo.offsetTop + posOf(PH[i].s) * STEP, behavior: RM ? 'auto' : 'smooth' });
@@ -694,20 +674,6 @@ function pvStop() { clearInterval(pvT); pv.classList.remove('on'); }
   $('#in-quiet').addEventListener('click', () => enter(false));
   $('#in-sound').focus({ preventScroll: true });
   scrollTo(0, 0);
-
-  /* gotas: la portada responde al cursor y al tacto */
-  let lastDrop = 0;
-  function drop(x, y, big) {
-    if (RM || !body.classList.contains('cover-on')) return;
-    const r = cover.getBoundingClientRect();
-    const d = document.createElement('span'); d.className = 'drop' + (big ? ' big' : '');
-    d.style.left = (x - r.left) + 'px'; d.style.top = (y - r.top) + 'px';
-    cover.appendChild(d); setTimeout(() => d.remove(), 1800);
-  }
-  cover.addEventListener('pointermove', e => { const t = performance.now(); if (t - lastDrop > 140) { lastDrop = t; drop(e.clientX, e.clientY, false); } });
-  cover.addEventListener('pointerdown', e => drop(e.clientX, e.clientY, true));
-  // de vez en cuando cae una gota sola
-  setInterval(() => { if (!document.hidden && body.classList.contains('entered') && scrollY < innerHeight * .3) drop(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .6), Math.random() > .6); }, 2600);
 
   /* ---------- idioma: ESP / ENG ---------- */
   const EN = {

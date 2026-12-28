@@ -81,11 +81,7 @@ ul{padding:0;list-style:none}
 .gate button:hover,.gate button:focus-visible{background:#fff;color:#000}
 .gate .hp{color:#fff;font-size:10px;font-weight:400}
 
-/* ---------- experiencia: gotas sobre la portada ---------- */
-.drop{position:absolute;z-index:1;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;border:1px solid rgba(255,255,255,.6);
-  pointer-events:none;animation:drop 1.7s cubic-bezier(.2,.7,.3,1) forwards}
-.drop.big{width:300px;height:300px;margin:-150px 0 0 -150px;border-width:1.5px}
-@keyframes drop{from{transform:scale(.04);opacity:.95}to{transform:scale(1);opacity:0}}
+/* ---------- portada: invitación a deslizar ---------- */
 .hint{position:absolute;z-index:2;left:50%;bottom:max(var(--gut),env(safe-area-inset-bottom));transform:translateX(-50%);color:#fff;
   display:flex;align-items:center;gap:10px;opacity:calc(1 - var(--c,0) * 4)}
 .hint i{display:block;width:1px;height:22px;background:#fff;transform-origin:top;animation:cue 2.2s cubic-bezier(.76,0,.24,1) infinite}
@@ -128,7 +124,6 @@ ul{padding:0;list-style:none}
 .ma{background:var(--bg)}
 /* pausa entre proyectos: solo una línea fina que se dibuja, y espacio */
 .ma-k{display:block;width:1px;height:72px;background:var(--soft);opacity:.5;transform-origin:top;transform:scaleY(calc(1 - var(--r,1)))}
-.drop.ink{border-color:rgba(255,255,255,.8)}
 
 /* ---------- vida: cada elemento se mueve a su manera ---------- */
 /* títulos de proyecto: las letras suben desde una línea, al ritmo del scroll; al salir, el bloque se eleva */
@@ -259,7 +254,7 @@ ul{padding:0;list-style:none}
 }
 @media (hover:none){.gota,.gota-lupa{display:none}.card{cursor:pointer}}
 @media (max-width:760px){.hint{bottom:auto;top:46%}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .name span{opacity:1;transform:none;filter:none}.drop{display:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .name span{opacity:1;transform:none;filter:none}}
 /* ---------- lo que hago (dentro de Sobre mí, discreto) ---------- */
 .about-svc{margin-top:64px}
 .about-svc .k{margin-bottom:18px}

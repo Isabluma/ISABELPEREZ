@@ -54,6 +54,8 @@ subtle interactions. Must still make Isabel's skills clear to clients/employers.
   smaller, magnifies through `#gota-lupa` + SVG filter `#lupa` (browsers without it show clear water). Over links: small
   and clear, so they stay readable. Isabel loves the design, the magnifying effect and its fluidity at any scroll
   speed: keep all three (2026-12-27).
+- The thin circle ripples (on click, mouse move, by themselves on the cover, on reaching a photo, and when idle on one) are gone for good on phone and
+  desktop: the water drop replaced them. Do not bring them back (2026-12-28).
 - Natalia: the vertical near-duplicate (nat-02-sentada) is out; 4 photos. File kept in assets/img (2026-12-27).
 - Phones: the menu stays visible while scrolling; project name and photo count show bottom left (2026-12-27).
 - Closing screen shows her email only, no invitation line: Isabel's choice (2026-12-27).
